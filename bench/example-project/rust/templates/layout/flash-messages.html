@@ -1,0 +1,20 @@
+<aside id="flash-container">
+    {% for cat, msgs in flash.all() %}{% for msg in msgs %}
+            <dialog class="flash {{ cat|safe }}">
+                <figure class="flash-fig" draggable="false">
+                    <img class="{{ 'open' if cat == 'success' else '' }}" draggable="false"
+                         src="assets/general/page-component/flash-message/img/flash-checkmark.svg" alt="success">
+                    <img class="{{ 'open' if cat == 'error' else '' }}" draggable="false"
+                         src="assets/general/page-component/flash-message/img/flash-error.svg" alt="error">
+                    <img class="{{ 'open' if cat == 'info' else '' }}" draggable="false"
+                         src="assets/general/page-component/flash-message/img/flash-info.svg" alt="info">
+                    <img class="{{ 'open' if cat == 'warning' else '' }}" draggable="false"
+                         src="assets/general/page-component/flash-message/img/flash-warning.svg" alt="warning">
+                </figure>
+                <!-- Elements in flash-message div have to be stuck together, all spaces are interpreted literally and
+                 display in DOM -->
+                <div class="flash-message"><h3>{{ ucfirst(cat) }} message</h3><p>{{ msg|safe }}</p></div>
+                <span class="flash-close-btn">&times;</span>
+            </dialog>
+    {% endfor %}{% endfor %}
+</aside>

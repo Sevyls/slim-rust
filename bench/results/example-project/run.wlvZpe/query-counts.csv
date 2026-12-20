@@ -1,0 +1,9 @@
+stack,scenario,selects
+rust,dashboard,28
+rust,clients,32
+rust,notes,12
+rust,client-page,29
+php,dashboard,28
+php,clients,32
+php,notes,12
+php,client-page,29

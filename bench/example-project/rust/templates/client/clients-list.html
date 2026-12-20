@@ -1,0 +1,42 @@
+<div class="vertical-center">
+    <h1>{{ __('Clients') }}</h1>
+    {% if 'C' in clientCreatePrivilege %}
+        <div class="plus-btn" id="create-client-btn"></div>
+    {% endif %}
+</div>
+<input autocomplete="none" id="name-search-input" type="search" placeholder="{{ __('Search by name') }}">
+<div class="filter-chip-container">
+    <div id="active-client-filter-chips-div" class="active-filter-chips-div">
+        <button id="add-filter-btn">+ {{ __('Filter') }}</button>
+        {% for cat, filters in clientListFilters.active %}{% for id, f in filters %}
+                <div class="filter-chip filter-chip-active">
+                <span data-filter-id="{{ id }}" data-param-name="{{ f.paramName }}"
+                      data-param-value="{{ f.paramValue }}"
+                      data-category="{{ f.category }}">{{ f.name }}</span>
+                </div>
+        {% endfor %}{% endfor %}
+
+    </div>
+    <div id="available-filter-div">
+        <span id="no-more-available-filters-span">{{ __('No more filters') }}</span>
+        {% for cat, filters in clientListFilters.inactive %}{% if cat %}<span class="filter-chip-container-label" data-category="{{ cat }}">{{ cat }}</span>{% endif %}{% for id, f in filters %}
+                <div class="filter-chip">
+            <span data-filter-id="{{ id }}" data-param-name="{{ f.paramName }}"
+                  data-param-value="{{ f.paramValue }}"
+                  data-category="{{ f.category }}"
+            >{{ f.name }}</span>
+                </div>
+        {% endfor %}{% endfor %}
+    </div>
+</div>
+
+
+<!-- Client visibility scope is either "own" or "all" depending on the if current page shows only own clients or all.
+All clients and own clients pages are quite similar and share the same create form and modal box. After the creation of
+a client, they are re-loaded in the background (async) to be up to date with the server -->
+<div id="client-list-wrapper" data-client-filter="all">
+
+</div>
+
+<script id="page-translations" type="application/json">
+    {{ translations(['Create client', 'First name', 'Last name', 'Birthdate', 'Location', 'Main note', 'Sex', 'Phone number', 'E-Mail', 'Assigned user', 'Status', 'Main note about client.', 'Please fill out either the first name or last name', 'Client created successfully.']) }}</script>

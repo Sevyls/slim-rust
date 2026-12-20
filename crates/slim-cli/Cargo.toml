@@ -1,0 +1,12 @@
+[package]
+name = "slim-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+
+[[bin]]
+name = "slim"
+path = "src/main.rs"
+doc = false

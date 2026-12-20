@@ -1,0 +1,8 @@
+[workspace]
+resolver = "3"
+members = ["bench/rust", "crates/slim", "crates/slim-view", "crates/slim-cli", "skeleton"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"

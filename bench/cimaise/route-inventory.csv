@@ -1,0 +1,274 @@
+unit,method,path,source_loc,literal_path,handler_class_hints
+route-media-get-18,GET,/media/protected/{id}/{variant}.{format},app/Config/media_routes.php:18,True,App\Controllers\Frontend\MediaController; App\Services\UploadService
+route-media-get-25,GET,/media/protected/{id}/original,app/Config/media_routes.php:25,True,App\Controllers\Frontend\MediaController; App\Services\UploadService
+route-media-get-36,GET,/media/{path:.*},app/Config/media_routes.php:36,True,App\Controllers\Frontend\MediaController; App\Services\UploadService
+route-routes-get-28,GET,/api/image-generation-revision,app/Config/routes.php:28,True,
+route-routes-get-40,GET,/install[/{path:.*}],app/Config/routes.php:40,True,
+route-routes-post-41,POST,/install[/{path:.*}],app/Config/routes.php:41,True,
+route-routes-get-47,GET,/,app/Config/routes.php:47,True,App\Controllers\Frontend\PageController
+route-routes-get-53,GET,/site.webmanifest,app/Config/routes.php:53,True,App\Controllers\Frontend\PageController
+route-routes-get-58,GET,/fonts/custom/{filename},app/Config/routes.php:58,True,App\Controllers\Admin\TypographyController
+route-routes-get-63,GET,/fonts/typography.css,app/Config/routes.php:63,True,App\Services\SettingsService; App\Services\TypographyService
+route-routes-get-97,GET,/album/{slug},app/Config/routes.php:97,True,App\Controllers\Frontend\PageController
+route-routes-post-102,POST,/album/{slug}/unlock,app/Config/routes.php:102,True,App\Controllers\Frontend\PageController
+route-routes-post-108,POST,/album/{slug}/nsfw-confirm,app/Config/routes.php:108,True,App\Controllers\Frontend\PageController
+route-routes-post-114,POST,/nsfw-global-confirm,app/Config/routes.php:114,True,App\Controllers\Frontend\PageController
+route-routes-post-120,POST,/nsfw/confirm,app/Config/routes.php:120,True,App\Controllers\Frontend\PageController
+route-routes-get-126,GET,/api/album/{slug}/template,app/Config/routes.php:126,True,App\Controllers\Frontend\PageController
+route-routes-get-132,GET,/api/home/gallery,app/Config/routes.php:132,True,App\Controllers\Frontend\PageController
+route-routes-get-137,GET,/category/{slug},app/Config/routes.php:137,True,App\Controllers\Frontend\PageController
+route-routes-get-142,GET,/tag/{slug},app/Config/routes.php:142,True,App\Controllers\Frontend\PageController
+route-routes-get-148,GET,/about,app/Config/routes.php:148,True,App\Controllers\Frontend\PageController
+route-routes-get-154,GET,/license,app/Config/routes.php:154,True,App\Controllers\Frontend\PageController
+route-routes-get-160,GET,/privacy-policy,app/Config/routes.php:160,True,App\Controllers\Frontend\PageController
+route-routes-get-166,GET,/cookie-policy,app/Config/routes.php:166,True,App\Controllers\Frontend\PageController
+route-routes-post-172,POST,/about/contact,app/Config/routes.php:172,True,App\Controllers\Frontend\PageController
+route-routes-get-178,GET,/download/image/{id},app/Config/routes.php:178,True,App\Controllers\Frontend\DownloadController
+route-routes-get-184,GET,/gallery,app/Config/routes.php:184,True,App\Controllers\Frontend\GalleryController
+route-routes-get-190,GET,/api/gallery/template,app/Config/routes.php:190,True,App\Controllers\Frontend\GalleryController
+route-routes-get-196,GET,/galleries,app/Config/routes.php:196,True,App\Controllers\Frontend\GalleriesController
+route-routes-get-202,GET,/galleries/filter,app/Config/routes.php:202,True,App\Controllers\Frontend\GalleriesController
+route-routes-get-208,GET,/search,app/Config/routes.php:208,True,App\Controllers\Frontend\SearchController
+route-routes-get-214,GET,/collections,app/Config/routes.php:214,True,App\Controllers\Frontend\CollectionController
+route-routes-get-218,GET,/collection/{slug},app/Config/routes.php:218,True,App\Controllers\Frontend\CollectionController
+route-routes-get-224,GET,/feed.xml,app/Config/routes.php:224,True,App\Controllers\Frontend\FeedController
+route-routes-get-225,GET,/feed/atom,app/Config/routes.php:225,True,App\Controllers\Frontend\FeedController
+route-routes-get-230,GET,/login,app/Config/routes.php:230,True,
+route-routes-get-242,GET,/admin-login,app/Config/routes.php:242,True,
+route-routes-get-254,GET,/admin/login,app/Config/routes.php:254,True,App\Controllers\Admin\AuthController; App\Services\SettingsService
+route-routes-post-263,POST,/admin/login,app/Config/routes.php:263,True,App\Controllers\Admin\AuthController; App\Services\SettingsService
+route-routes-post-272,POST,/admin/logout,app/Config/routes.php:272,True,App\Controllers\Admin\AuthController; App\Services\SettingsService
+route-routes-post-285,POST,/admin/profile/update,app/Config/routes.php:285,True,App\Controllers\Admin\AuthController; App\Services\SettingsService
+route-routes-post-298,POST,/admin/profile/password,app/Config/routes.php:298,True,App\Controllers\Admin\AuthController; App\Services\SettingsService
+route-routes-get-311,GET,/admin,app/Config/routes.php:311,True,App\Controllers\Admin\DashboardController
+route-routes-get-326,GET,/admin/csrf-token,app/Config/routes.php:326,True,
+route-routes-post-348,POST,/admin/view-as-guest,app/Config/routes.php:348,True,
+route-routes-post-356,POST,/admin/exit-guest-view,app/Config/routes.php:356,True,
+route-routes-get-366,GET,/admin/api/image-jobs,app/Config/routes.php:366,True,App\Services\ImageJobQueue
+route-routes-post-378,POST,/admin/albums/{id}/upload,app/Config/routes.php:378,True,App\Controllers\Admin\UploadController
+route-routes-post-389,POST,/admin/settings/logo-upload,app/Config/routes.php:389,True,App\Controllers\Admin\UploadController
+route-routes-get-398,GET,/admin/api/tags,app/Config/routes.php:398,True,App\Controllers\Admin\ApiController
+route-routes-get-407,GET,/admin/api/category/{id},app/Config/routes.php:407,True,App\Controllers\Admin\ApiController
+route-routes-post-417,POST,/admin/albums/{id}/cover/{imageId},app/Config/routes.php:417,True,App\Controllers\Admin\AlbumsController
+route-routes-post-425,POST,/admin/albums/{id}/images/reorder,app/Config/routes.php:425,True,App\Controllers\Admin\AlbumsController
+route-routes-post-433,POST,/admin/albums/{id}/images/{imageId}/delete,app/Config/routes.php:433,True,App\Controllers\Admin\AlbumsController
+route-routes-post-441,POST,/admin/albums/{id}/images/bulk-delete,app/Config/routes.php:441,True,App\Controllers\Admin\AlbumsController
+route-routes-post-449,POST,/admin/albums/{id}/images/attach,app/Config/routes.php:449,True,App\Controllers\Admin\AlbumsController
+route-routes-post-457,POST,/admin/albums/{id}/images/{imageId}/update,app/Config/routes.php:457,True,App\Controllers\Admin\AlbumsController
+route-routes-post-465,POST,/admin/albums/{id}/tags,app/Config/routes.php:465,True,App\Controllers\Admin\AlbumsController
+route-routes-get-475,GET,/admin/settings,app/Config/routes.php:475,True,App\Controllers\Admin\SettingsController
+route-routes-post-483,POST,/admin/settings,app/Config/routes.php:483,True,App\Controllers\Admin\SettingsController
+route-routes-get-492,GET,/admin/branding,app/Config/routes.php:492,True,App\Controllers\Admin\SettingsController
+route-routes-post-500,POST,/admin/branding,app/Config/routes.php:500,True,App\Controllers\Admin\SettingsController
+route-routes-get-510,GET,/admin/filter-settings,app/Config/routes.php:510,True,App\Controllers\Admin\FilterSettingsController
+route-routes-post-518,POST,/admin/filter-settings,app/Config/routes.php:518,True,App\Controllers\Admin\FilterSettingsController
+route-routes-post-526,POST,/admin/filter-settings/reset,app/Config/routes.php:526,True,App\Controllers\Admin\FilterSettingsController
+route-routes-get-534,GET,/admin/filter-settings/preview,app/Config/routes.php:534,True,App\Controllers\Admin\FilterSettingsController
+route-routes-post-543,POST,/admin/settings/generate-images,app/Config/routes.php:543,True,App\Controllers\Admin\SettingsController
+route-routes-post-552,POST,/admin/settings/generate-favicons,app/Config/routes.php:552,True,App\Controllers\Admin\SettingsController
+route-routes-post-562,POST,/admin/settings/favicon-source-upload,app/Config/routes.php:562,True,App\Controllers\Admin\SettingsController
+route-routes-post-572,POST,/admin/settings/generate-favicons-from-source,app/Config/routes.php:572,True,App\Controllers\Admin\SettingsController
+route-routes-post-582,POST,/admin/settings/update-lensfun,app/Config/routes.php:582,True,App\Controllers\Admin\SettingsController
+route-routes-get-593,GET,/admin/api/lensfun/makers,app/Config/routes.php:593,True,App\Services\LensfunService
+route-routes-get-612,GET,/admin/api/lensfun/cameras,app/Config/routes.php:612,True,App\Services\LensfunService
+route-routes-get-632,GET,/admin/api/lensfun/lens-makers,app/Config/routes.php:632,True,App\Services\LensfunService
+route-routes-get-651,GET,/admin/api/lensfun/lenses,app/Config/routes.php:651,True,App\Services\LensfunService
+route-routes-get-672,GET,/admin/seo,app/Config/routes.php:672,True,App\Controllers\Admin\SeoController
+route-routes-post-680,POST,/admin/seo,app/Config/routes.php:680,True,App\Controllers\Admin\SeoController
+route-routes-post-688,POST,/admin/seo/sitemap,app/Config/routes.php:688,True,App\Controllers\Admin\SeoController
+route-routes-get-698,GET,/admin/privacy,app/Config/routes.php:698,True,App\Controllers\Admin\PrivacyController
+route-routes-post-706,POST,/admin/privacy,app/Config/routes.php:706,True,App\Controllers\Admin\PrivacyController
+route-routes-get-716,GET,/admin/social,app/Config/routes.php:716,True,App\Controllers\Admin\SocialController
+route-routes-post-724,POST,/admin/social,app/Config/routes.php:724,True,App\Controllers\Admin\SocialController
+route-routes-post-732,POST,/admin/social/profiles,app/Config/routes.php:732,True,App\Controllers\Admin\SocialController
+route-routes-get-742,GET,/admin/typography,app/Config/routes.php:742,True,App\Controllers\Admin\TypographyController
+route-routes-post-750,POST,/admin/typography,app/Config/routes.php:750,True,App\Controllers\Admin\TypographyController
+route-routes-post-758,POST,/admin/typography/reset,app/Config/routes.php:758,True,App\Controllers\Admin\TypographyController
+route-routes-post-766,POST,/admin/typography/preview,app/Config/routes.php:766,True,App\Controllers\Admin\TypographyController
+route-routes-post-775,POST,/admin/typography/upload,app/Config/routes.php:775,True,App\Controllers\Admin\TypographyController
+route-routes-get-780,GET,/admin/typography/font/{slug},app/Config/routes.php:780,True,App\Controllers\Admin\TypographyController
+route-routes-get-790,GET,/admin/diagnostics,app/Config/routes.php:790,True,App\Controllers\Admin\DiagnosticsController
+route-routes-get-800,GET,/admin/cache,app/Config/routes.php:800,True,App\Controllers\Admin\CacheController; App\Services\SettingsService
+route-routes-post-808,POST,/admin/cache/clear,app/Config/routes.php:808,True,App\Controllers\Admin\CacheController; App\Services\SettingsService
+route-routes-post-816,POST,/admin/cache/clear/{type},app/Config/routes.php:816,True,App\Controllers\Admin\CacheController; App\Services\SettingsService
+route-routes-post-824,POST,/admin/cache/warm,app/Config/routes.php:824,True,App\Controllers\Admin\CacheController; App\Services\SettingsService
+route-routes-post-832,POST,/admin/cache/settings,app/Config/routes.php:832,True,App\Controllers\Admin\CacheController; App\Services\SettingsService
+route-routes-post-840,POST,/admin/cache/generate-lqip,app/Config/routes.php:840,True,App\Controllers\Admin\CacheController; App\Services\SettingsService
+route-routes-post-848,POST,/admin/cache/generate-lqip-force,app/Config/routes.php:848,True,App\Controllers\Admin\CacheController; App\Services\SettingsService
+route-routes-post-856,POST,/admin/cache/clear-twig,app/Config/routes.php:856,True,App\Controllers\Admin\CacheController; App\Services\SettingsService
+route-routes-post-864,POST,/admin/cache/clear-everything,app/Config/routes.php:864,True,App\Controllers\Admin\CacheController; App\Services\SettingsService
+route-routes-get-874,GET,/admin/commands,app/Config/routes.php:874,True,App\Controllers\Admin\CommandsController
+route-routes-post-882,POST,/admin/commands/execute,app/Config/routes.php:882,True,App\Controllers\Admin\CommandsController
+route-routes-get-892,GET,/admin/locations,app/Config/routes.php:892,True,App\Controllers\Admin\LocationsController; App\Repositories\LocationRepository
+route-routes-get-900,GET,/admin/locations/create,app/Config/routes.php:900,True,App\Controllers\Admin\LocationsController; App\Repositories\LocationRepository
+route-routes-post-908,POST,/admin/locations,app/Config/routes.php:908,True,App\Controllers\Admin\LocationsController; App\Repositories\LocationRepository
+route-routes-get-916,GET,/admin/locations/{id}/edit,app/Config/routes.php:916,True,App\Controllers\Admin\LocationsController; App\Repositories\LocationRepository
+route-routes-post-924,POST,/admin/locations/{id},app/Config/routes.php:924,True,App\Controllers\Admin\LocationsController; App\Repositories\LocationRepository
+route-routes-post-932,POST,/admin/locations/{id}/delete,app/Config/routes.php:932,True,App\Controllers\Admin\LocationsController; App\Repositories\LocationRepository
+route-routes-get-942,GET,/admin/pages,app/Config/routes.php:942,True,App\Controllers\Admin\PagesController
+route-routes-get-951,GET,/admin/pages/home,app/Config/routes.php:951,True,App\Controllers\Admin\PagesController
+route-routes-post-959,POST,/admin/pages/home,app/Config/routes.php:959,True,App\Controllers\Admin\PagesController
+route-routes-get-968,GET,/admin/pages/about,app/Config/routes.php:968,True,App\Controllers\Admin\PagesController
+route-routes-post-976,POST,/admin/pages/about,app/Config/routes.php:976,True,App\Controllers\Admin\PagesController
+route-routes-get-985,GET,/admin/pages/galleries,app/Config/routes.php:985,True,App\Controllers\Admin\PagesController
+route-routes-post-993,POST,/admin/pages/galleries,app/Config/routes.php:993,True,App\Controllers\Admin\PagesController
+route-routes-get-1002,GET,/admin/pages/license,app/Config/routes.php:1002,True,App\Controllers\Admin\PagesController
+route-routes-post-1010,POST,/admin/pages/license,app/Config/routes.php:1010,True,App\Controllers\Admin\PagesController
+route-routes-get-1019,GET,/admin/pages/privacy,app/Config/routes.php:1019,True,App\Controllers\Admin\PagesController
+route-routes-post-1027,POST,/admin/pages/privacy,app/Config/routes.php:1027,True,App\Controllers\Admin\PagesController
+route-routes-get-1036,GET,/admin/pages/cookie,app/Config/routes.php:1036,True,App\Controllers\Admin\PagesController
+route-routes-post-1044,POST,/admin/pages/cookie,app/Config/routes.php:1044,True,App\Controllers\Admin\PagesController
+route-routes-get-1054,GET,/admin/texts,app/Config/routes.php:1054,True,App\Controllers\Admin\TextsController
+route-routes-get-1062,GET,/admin/texts/create,app/Config/routes.php:1062,True,App\Controllers\Admin\TextsController
+route-routes-post-1070,POST,/admin/texts,app/Config/routes.php:1070,True,App\Controllers\Admin\TextsController
+route-routes-post-1078,POST,/admin/texts/seed,app/Config/routes.php:1078,True,App\Controllers\Admin\TextsController
+route-routes-get-1086,GET,/admin/texts/languages,app/Config/routes.php:1086,True,App\Controllers\Admin\TextsController
+route-routes-post-1094,POST,/admin/texts/import,app/Config/routes.php:1094,True,App\Controllers\Admin\TextsController
+route-routes-post-1102,POST,/admin/texts/upload,app/Config/routes.php:1102,True,App\Controllers\Admin\TextsController
+route-routes-get-1110,GET,/admin/texts/export,app/Config/routes.php:1110,True,App\Controllers\Admin\TextsController
+route-routes-get-1118,GET,/admin/texts/{id}/edit,app/Config/routes.php:1118,True,App\Controllers\Admin\TextsController
+route-routes-post-1126,POST,/admin/texts/{id},app/Config/routes.php:1126,True,App\Controllers\Admin\TextsController
+route-routes-post-1134,POST,/admin/texts/{id}/delete,app/Config/routes.php:1134,True,App\Controllers\Admin\TextsController
+route-routes-post-1142,POST,/admin/texts/{id}/inline,app/Config/routes.php:1142,True,App\Controllers\Admin\TextsController
+route-routes-get-1152,GET,/admin/plugins,app/Config/routes.php:1152,True,App\Controllers\Admin\PluginsController
+route-routes-post-1161,POST,/admin/plugins/install,app/Config/routes.php:1161,True,App\Controllers\Admin\PluginsController
+route-routes-post-1170,POST,/admin/plugins/uninstall,app/Config/routes.php:1170,True,App\Controllers\Admin\PluginsController
+route-routes-post-1179,POST,/admin/plugins/activate,app/Config/routes.php:1179,True,App\Controllers\Admin\PluginsController
+route-routes-post-1188,POST,/admin/plugins/deactivate,app/Config/routes.php:1188,True,App\Controllers\Admin\PluginsController
+route-routes-post-1197,POST,/admin/plugins/upload,app/Config/routes.php:1197,True,App\Controllers\Admin\PluginsController
+route-routes-get-1210,GET,/admin/analytics-pro,app/Config/routes.php:1210,True,CimaiseAnalyticsProPlugin
+route-routes-get-1227,GET,/admin/custom-templates,app/Config/routes.php:1227,True,CustomTemplatesPro\Controllers\CustomTemplatesController
+route-routes-get-1236,GET,/admin/custom-templates/list,app/Config/routes.php:1236,True,CustomTemplatesPro\Controllers\CustomTemplatesController
+route-routes-get-1245,GET,/admin/custom-templates/upload,app/Config/routes.php:1245,True,CustomTemplatesPro\Controllers\CustomTemplatesController
+route-routes-post-1254,POST,/admin/custom-templates/upload,app/Config/routes.php:1254,True,CustomTemplatesPro\Controllers\CustomTemplatesController
+route-routes-post-1264,POST,/admin/custom-templates/{id}/toggle,app/Config/routes.php:1264,True,CustomTemplatesPro\Controllers\CustomTemplatesController
+route-routes-post-1273,POST,/admin/custom-templates/{id}/delete,app/Config/routes.php:1273,True,CustomTemplatesPro\Controllers\CustomTemplatesController
+route-routes-get-1282,GET,/admin/custom-templates/guides,app/Config/routes.php:1282,True,CustomTemplatesPro\Controllers\CustomTemplatesController
+route-routes-get-1291,GET,/admin/custom-templates/guides/{type}/download,app/Config/routes.php:1291,True,CustomTemplatesPro\Controllers\CustomTemplatesController
+route-routes-get-1302,GET,/admin/albums,app/Config/routes.php:1302,True,App\Controllers\Admin\AlbumsController
+route-routes-post-1310,POST,/admin/albums/reorder,app/Config/routes.php:1310,True,App\Controllers\Admin\AlbumsController
+route-routes-get-1318,GET,/admin/albums/create,app/Config/routes.php:1318,True,App\Controllers\Admin\AlbumsController
+route-routes-post-1326,POST,/admin/albums,app/Config/routes.php:1326,True,App\Controllers\Admin\AlbumsController
+route-routes-get-1334,GET,/admin/albums/{id}/edit,app/Config/routes.php:1334,True,App\Controllers\Admin\AlbumsController
+route-routes-post-1342,POST,/admin/albums/{id},app/Config/routes.php:1342,True,App\Controllers\Admin\AlbumsController
+route-routes-post-1350,POST,/admin/albums/{id}/delete,app/Config/routes.php:1350,True,App\Controllers\Admin\AlbumsController
+route-routes-post-1358,POST,/admin/albums/{id}/publish,app/Config/routes.php:1358,True,App\Controllers\Admin\AlbumsController
+route-routes-post-1366,POST,/admin/albums/{id}/unpublish,app/Config/routes.php:1366,True,App\Controllers\Admin\AlbumsController
+route-routes-get-1376,GET,/admin/categories,app/Config/routes.php:1376,True,App\Controllers\Admin\CategoriesController
+route-routes-post-1384,POST,/admin/categories/reorder,app/Config/routes.php:1384,True,App\Controllers\Admin\CategoriesController
+route-routes-post-1392,POST,/admin/categories/reorder-wordpress,app/Config/routes.php:1392,True,App\Controllers\Admin\CategoriesController
+route-routes-get-1400,GET,/admin/categories/create,app/Config/routes.php:1400,True,App\Controllers\Admin\CategoriesController
+route-routes-post-1408,POST,/admin/categories,app/Config/routes.php:1408,True,App\Controllers\Admin\CategoriesController
+route-routes-get-1416,GET,/admin/categories/{id}/edit,app/Config/routes.php:1416,True,App\Controllers\Admin\CategoriesController
+route-routes-post-1424,POST,/admin/categories/{id},app/Config/routes.php:1424,True,App\Controllers\Admin\CategoriesController
+route-routes-put-1433,PUT,/admin/categories/{id},app/Config/routes.php:1433,True,App\Controllers\Admin\CategoriesController
+route-routes-post-1441,POST,/admin/categories/{id}/delete,app/Config/routes.php:1441,True,App\Controllers\Admin\CategoriesController
+route-routes-get-1451,GET,/admin/tags,app/Config/routes.php:1451,True,App\Controllers\Admin\TagsController
+route-routes-get-1459,GET,/admin/tags/create,app/Config/routes.php:1459,True,App\Controllers\Admin\TagsController
+route-routes-post-1467,POST,/admin/tags,app/Config/routes.php:1467,True,App\Controllers\Admin\TagsController
+route-routes-get-1475,GET,/admin/tags/{id}/edit,app/Config/routes.php:1475,True,App\Controllers\Admin\TagsController
+route-routes-post-1483,POST,/admin/tags/{id},app/Config/routes.php:1483,True,App\Controllers\Admin\TagsController
+route-routes-post-1491,POST,/admin/tags/{id}/delete,app/Config/routes.php:1491,True,App\Controllers\Admin\TagsController
+route-routes-get-1506,GET,/admin/collections,app/Config/routes.php:1506,True,App\Controllers\Admin\CollectionsController
+route-routes-get-1507,GET,/admin/collections/create,app/Config/routes.php:1507,True,App\Controllers\Admin\CollectionsController
+route-routes-post-1508,POST,/admin/collections,app/Config/routes.php:1508,True,App\Controllers\Admin\CollectionsController
+route-routes-get-1509,GET,/admin/collections/{id}/edit,app/Config/routes.php:1509,True,App\Controllers\Admin\CollectionsController
+route-routes-post-1510,POST,/admin/collections/{id},app/Config/routes.php:1510,True,App\Controllers\Admin\CollectionsController
+route-routes-post-1511,POST,/admin/collections/{id}/delete,app/Config/routes.php:1511,True,App\Controllers\Admin\CollectionsController
+route-routes-get-1512,GET,/admin/collections/{id}/picker,app/Config/routes.php:1512,True,App\Controllers\Admin\CollectionsController
+route-routes-post-1513,POST,/admin/collections/{id}/images/attach,app/Config/routes.php:1513,True,App\Controllers\Admin\CollectionsController
+route-routes-post-1514,POST,/admin/collections/{id}/images/detach,app/Config/routes.php:1514,True,App\Controllers\Admin\CollectionsController
+route-routes-post-1515,POST,/admin/collections/{id}/images/reorder,app/Config/routes.php:1515,True,App\Controllers\Admin\CollectionsController
+route-routes-post-1516,POST,/admin/collections/{id}/cover,app/Config/routes.php:1516,True,App\Controllers\Admin\CollectionsController
+route-routes-get-1519,GET,/admin/cameras,app/Config/routes.php:1519,True,App\Controllers\Admin\CamerasController
+route-routes-get-1527,GET,/admin/cameras/create,app/Config/routes.php:1527,True,App\Controllers\Admin\CamerasController
+route-routes-post-1535,POST,/admin/cameras,app/Config/routes.php:1535,True,App\Controllers\Admin\CamerasController
+route-routes-get-1543,GET,/admin/cameras/{id}/edit,app/Config/routes.php:1543,True,App\Controllers\Admin\CamerasController
+route-routes-post-1551,POST,/admin/cameras/{id},app/Config/routes.php:1551,True,App\Controllers\Admin\CamerasController
+route-routes-post-1559,POST,/admin/cameras/{id}/delete,app/Config/routes.php:1559,True,App\Controllers\Admin\CamerasController
+route-routes-get-1569,GET,/admin/lenses,app/Config/routes.php:1569,True,App\Controllers\Admin\LensesController
+route-routes-get-1577,GET,/admin/lenses/create,app/Config/routes.php:1577,True,App\Controllers\Admin\LensesController
+route-routes-post-1585,POST,/admin/lenses,app/Config/routes.php:1585,True,App\Controllers\Admin\LensesController
+route-routes-get-1593,GET,/admin/lenses/{id}/edit,app/Config/routes.php:1593,True,App\Controllers\Admin\LensesController
+route-routes-post-1601,POST,/admin/lenses/{id},app/Config/routes.php:1601,True,App\Controllers\Admin\LensesController
+route-routes-post-1609,POST,/admin/lenses/{id}/delete,app/Config/routes.php:1609,True,App\Controllers\Admin\LensesController
+route-routes-get-1619,GET,/admin/films,app/Config/routes.php:1619,True,App\Controllers\Admin\FilmsController
+route-routes-get-1627,GET,/admin/films/create,app/Config/routes.php:1627,True,App\Controllers\Admin\FilmsController
+route-routes-post-1635,POST,/admin/films,app/Config/routes.php:1635,True,App\Controllers\Admin\FilmsController
+route-routes-get-1643,GET,/admin/films/{id}/edit,app/Config/routes.php:1643,True,App\Controllers\Admin\FilmsController
+route-routes-post-1651,POST,/admin/films/{id},app/Config/routes.php:1651,True,App\Controllers\Admin\FilmsController
+route-routes-post-1659,POST,/admin/films/{id}/delete,app/Config/routes.php:1659,True,App\Controllers\Admin\FilmsController
+route-routes-get-1669,GET,/admin/developers,app/Config/routes.php:1669,True,App\Controllers\Admin\DevelopersController
+route-routes-get-1677,GET,/admin/developers/create,app/Config/routes.php:1677,True,App\Controllers\Admin\DevelopersController
+route-routes-post-1685,POST,/admin/developers,app/Config/routes.php:1685,True,App\Controllers\Admin\DevelopersController
+route-routes-get-1693,GET,/admin/developers/{id}/edit,app/Config/routes.php:1693,True,App\Controllers\Admin\DevelopersController
+route-routes-post-1701,POST,/admin/developers/{id},app/Config/routes.php:1701,True,App\Controllers\Admin\DevelopersController
+route-routes-post-1709,POST,/admin/developers/{id}/delete,app/Config/routes.php:1709,True,App\Controllers\Admin\DevelopersController
+route-routes-get-1719,GET,/admin/labs,app/Config/routes.php:1719,True,App\Controllers\Admin\LabsController
+route-routes-get-1727,GET,/admin/labs/create,app/Config/routes.php:1727,True,App\Controllers\Admin\LabsController
+route-routes-post-1735,POST,/admin/labs,app/Config/routes.php:1735,True,App\Controllers\Admin\LabsController
+route-routes-get-1743,GET,/admin/labs/{id}/edit,app/Config/routes.php:1743,True,App\Controllers\Admin\LabsController
+route-routes-post-1751,POST,/admin/labs/{id},app/Config/routes.php:1751,True,App\Controllers\Admin\LabsController
+route-routes-post-1759,POST,/admin/labs/{id}/delete,app/Config/routes.php:1759,True,App\Controllers\Admin\LabsController
+route-routes-get-1769,GET,/admin/custom-field-types,app/Config/routes.php:1769,True,App\Controllers\Admin\CustomFieldTypesController
+route-routes-get-1777,GET,/admin/custom-field-types/create,app/Config/routes.php:1777,True,App\Controllers\Admin\CustomFieldTypesController
+route-routes-post-1785,POST,/admin/custom-field-types,app/Config/routes.php:1785,True,App\Controllers\Admin\CustomFieldTypesController
+route-routes-get-1793,GET,/admin/custom-field-types/{id}/edit,app/Config/routes.php:1793,True,App\Controllers\Admin\CustomFieldTypesController
+route-routes-post-1801,POST,/admin/custom-field-types/{id},app/Config/routes.php:1801,True,App\Controllers\Admin\CustomFieldTypesController
+route-routes-post-1809,POST,/admin/custom-field-types/{id}/delete,app/Config/routes.php:1809,True,App\Controllers\Admin\CustomFieldTypesController
+route-routes-get-1819,GET,/admin/custom-field-types/{type_id}/values,app/Config/routes.php:1819,True,App\Controllers\Admin\CustomFieldValuesController
+route-routes-post-1827,POST,/admin/custom-field-types/{type_id}/values,app/Config/routes.php:1827,True,App\Controllers\Admin\CustomFieldValuesController
+route-routes-post-1835,POST,/admin/custom-field-types/{type_id}/values/{id}/delete,app/Config/routes.php:1835,True,App\Controllers\Admin\CustomFieldValuesController
+route-routes-post-1843,POST,/admin/custom-field-types/{type_id}/values/reorder,app/Config/routes.php:1843,True,App\Controllers\Admin\CustomFieldValuesController
+route-routes-get-1853,GET,/admin/templates,app/Config/routes.php:1853,True,App\Controllers\Admin\TemplatesController
+route-routes-get-1861,GET,/admin/templates/create,app/Config/routes.php:1861,True,App\Controllers\Admin\TemplatesController
+route-routes-post-1869,POST,/admin/templates,app/Config/routes.php:1869,True,App\Controllers\Admin\TemplatesController
+route-routes-post-1877,POST,/admin/templates/toggle-switcher,app/Config/routes.php:1877,True,App\Controllers\Admin\TemplatesController
+route-routes-get-1885,GET,/admin/templates/{id}/edit,app/Config/routes.php:1885,True,App\Controllers\Admin\TemplatesController
+route-routes-post-1893,POST,/admin/templates/{id},app/Config/routes.php:1893,True,App\Controllers\Admin\TemplatesController
+route-routes-post-1901,POST,/admin/templates/{id}/delete,app/Config/routes.php:1901,True,App\Controllers\Admin\TemplatesController
+route-routes-get-1911,GET,/admin/users,app/Config/routes.php:1911,True,App\Controllers\Admin\UsersController
+route-routes-get-1919,GET,/admin/users/create,app/Config/routes.php:1919,True,App\Controllers\Admin\UsersController
+route-routes-post-1927,POST,/admin/users,app/Config/routes.php:1927,True,App\Controllers\Admin\UsersController
+route-routes-get-1935,GET,/admin/users/{id}/edit,app/Config/routes.php:1935,True,App\Controllers\Admin\UsersController
+route-routes-post-1943,POST,/admin/users/{id},app/Config/routes.php:1943,True,App\Controllers\Admin\UsersController
+route-routes-post-1951,POST,/admin/users/{id}/delete,app/Config/routes.php:1951,True,App\Controllers\Admin\UsersController
+route-routes-post-1959,POST,/admin/users/{id}/toggle,app/Config/routes.php:1959,True,App\Controllers\Admin\UsersController
+route-routes-get-1969,GET,/admin/analytics,app/Config/routes.php:1969,True,App\Controllers\Admin\AnalyticsController
+route-routes-get-1978,GET,/admin/analytics/realtime,app/Config/routes.php:1978,True,App\Controllers\Admin\AnalyticsController
+route-routes-get-1987,GET,/admin/analytics/settings,app/Config/routes.php:1987,True,App\Controllers\Admin\AnalyticsController
+route-routes-post-1996,POST,/admin/analytics/settings,app/Config/routes.php:1996,True,App\Controllers\Admin\AnalyticsController
+route-routes-get-2005,GET,/admin/analytics/albums,app/Config/routes.php:2005,True,App\Controllers\Admin\AnalyticsController
+route-routes-get-2014,GET,/admin/analytics/export,app/Config/routes.php:2014,True,App\Controllers\Admin\AnalyticsController
+route-routes-post-2023,POST,/admin/analytics/cleanup,app/Config/routes.php:2023,True,App\Controllers\Admin\AnalyticsController
+route-routes-get-2033,GET,/api/admin/analytics/charts,app/Config/routes.php:2033,True,App\Controllers\Admin\AnalyticsController
+route-routes-get-2042,GET,/api/admin/analytics/realtime,app/Config/routes.php:2042,True,App\Controllers\Admin\AnalyticsController
+route-routes-get-2051,GET,/api/admin/analytics/peak-hours,app/Config/routes.php:2051,True,App\Controllers\Admin\AnalyticsController
+route-routes-get-2060,GET,/api/admin/analytics/trends,app/Config/routes.php:2060,True,App\Controllers\Admin\AnalyticsController
+route-routes-get-2069,GET,/api/admin/analytics/engagement,app/Config/routes.php:2069,True,App\Controllers\Admin\AnalyticsController
+route-routes-get-2078,GET,/api/admin/analytics/404-stats,app/Config/routes.php:2078,True,App\Controllers\Admin\AnalyticsController
+route-routes-get-2088,GET,/admin/updates,app/Config/routes.php:2088,True,App\Controllers\Admin\UpdateController
+route-routes-get-2097,GET,/admin/updates/check,app/Config/routes.php:2097,True,App\Controllers\Admin\UpdateController
+route-routes-post-2106,POST,/admin/updates/perform,app/Config/routes.php:2106,True,App\Controllers\Admin\UpdateController
+route-routes-post-2116,POST,/admin/updates/backup,app/Config/routes.php:2116,True,App\Controllers\Admin\UpdateController
+route-routes-get-2126,GET,/admin/updates/backup/download,app/Config/routes.php:2126,True,App\Controllers\Admin\UpdateController
+route-routes-post-2135,POST,/admin/updates/backup/delete,app/Config/routes.php:2135,True,App\Controllers\Admin\UpdateController
+route-routes-get-2144,GET,/admin/updates/history,app/Config/routes.php:2144,True,App\Controllers\Admin\UpdateController
+route-routes-get-2153,GET,/admin/updates/available,app/Config/routes.php:2153,True,App\Controllers\Admin\UpdateController
+route-routes-post-2162,POST,/admin/updates/maintenance/clear,app/Config/routes.php:2162,True,App\Controllers\Admin\UpdateController
+route-routes-post-2171,POST,/admin/updates/token,app/Config/routes.php:2171,True,App\Controllers\Admin\UpdateController
+route-routes-post-2182,POST,/api/analytics/track,app/Config/routes.php:2182,True,App\Controllers\Admin\AnalyticsController
+route-routes-get-2188,GET,/api/analytics/ping,app/Config/routes.php:2188,True,
+route-routes-get-2191,GET,/api/albums,app/Config/routes.php:2191,True,App\Controllers\Frontend\ApiController
+route-routes-get-2196,GET,/api/album/{id}/images,app/Config/routes.php:2196,True,App\Controllers\Frontend\ApiController
+route-routes-get-2201,GET,/api/image/{id}/exif,app/Config/routes.php:2201,True,App\Controllers\Frontend\ApiController
+route-routes-get-2207,GET,/admin/media,app/Config/routes.php:2207,True,App\Services\ExifService; App\Controllers\Admin\MediaController
+route-routes-get-2216,GET,/admin/media/images/{id}/original,app/Config/routes.php:2216,True,App\Controllers\Frontend\DownloadController
+route-routes-get-2221,GET,/admin/media/images/{id}/variants/{variant}.{format},app/Config/routes.php:2221,True,App\Controllers\Admin\MediaController; App\Services\ExifService
+route-routes-get-2227,GET,/admin/media/images/{id}/variants,app/Config/routes.php:2227,True,App\Controllers\Admin\MediaController; App\Services\ExifService
+route-routes-post-2233,POST,/admin/media/images/{id}/delete,app/Config/routes.php:2233,True,App\Services\ExifService; App\Controllers\Admin\MediaController
+route-routes-post-2242,POST,/admin/media/images/{id}/update,app/Config/routes.php:2242,True,App\Services\ExifService; App\Controllers\Admin\MediaController
+route-routes-get-2252,GET,/admin/media/images/{id}/exif,app/Config/routes.php:2252,True,App\Services\ExifService; App\Controllers\Admin\MediaController
+route-routes-post-2261,POST,/admin/media/images/{id}/exif,app/Config/routes.php:2261,True,App\Services\ExifService; App\Controllers\Admin\MediaController
+route-routes-get-2280,GET,/{settings-derived-about-slug},app/Config/routes.php:2280,False,App\Controllers\Frontend\PageController
+route-routes-post-2285,POST,/{settings-derived-about-slug}/contact,app/Config/routes.php:2285,False,App\Controllers\Frontend\PageController

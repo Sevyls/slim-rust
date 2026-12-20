@@ -1,0 +1,127 @@
+<data id="user-id" value="{{ user.id }}"></data>
+<data id="is-own-profile" value="{{ '1' if isOwnProfile else '0' }}"></data>
+
+<div id="user-page-content-flexbox">
+    <div id="user-profile-content">
+        <div id="outer-contenteditable-heading-container">
+            <div class="inner-contenteditable-heading-div contenteditable-field-container" data-field-element="h1">
+                {% if 'U' in user.generalPrivilege %}
+                    <!-- Img has to be before title because only the next sibling can be styled in css -->
+                    <img src="assets/general/general-img/action/material-edit-icon.svg"
+                         class="contenteditable-edit-icon cursor-pointer"
+                         alt="Edit"
+                         id="edit-first-name-btn">
+                {% endif %}
+                <h1 data-name="first_name" data-minlength="2" data-maxlength="100" spellcheck="false">{{ user.firstName if not empty(user.firstName) else '&nbsp;'|safe }}</h1>
+            </div>
+            <div class="inner-contenteditable-heading-div contenteditable-field-container" data-field-element="h1">
+                {% if 'U' in user.generalPrivilege %}
+                    <img src="assets/general/general-img/action/material-edit-icon.svg"
+                         class="contenteditable-edit-icon cursor-pointer"
+                         alt="Edit"
+                         id="edit-last-name-btn">
+                {% endif %}
+                <h1 data-name="last_name" data-minlength="2" data-maxlength="100" spellcheck="false">{{ user.lastName if not empty(user.lastName) else '&nbsp;'|safe }}</h1>
+            </div>
+        </div>
+
+
+        <div id="user-dropdown-container">
+            <!-- Status select options-->
+            <div>
+                <label for="user-status" class="bigger-select-label">{{ __('Status') }}</label>
+                <select name="status" class="default-select bigger-select" id="user-status"
+                        {{ '' if 'U' in user.statusPrivilege else 'disabled' }}>
+                    {% for value, name in userStatuses %}<option value="{{ value }}" {{ 'selected' if value == user.status else '' }}>{{ name|safe }}</option>{% endfor %}
+                </select>
+            </div>
+
+            <!-- Assigned user select options-->
+            <div>
+                <label for="user-role-select" class="bigger-select-label">{{ __('User role') }} </label>
+                <select name="user_role_id" class="default-select bigger-select" id="user-role-select"
+                        {{ '' if 'U' in user.userRolePrivilege else 'disabled' }}>
+                    {% for id, role in user.availableUserRoles %}<option value="{{ id }}" {{ 'selected' if id == user.userRoleId else '' }}>{{ role }}</option>{% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <h3 class="label-h3">{{ __('E-Mail') }}</h3>
+        <div class="contenteditable-field-container user-field-value-container" data-field-element="span">
+            {% if 'U' in user.generalPrivilege %}
+                <img src="assets/general/general-img/action/material-edit-icon.svg"
+                     class="contenteditable-edit-icon cursor-pointer"
+                     alt="Edit"
+                     id="edit-email-btn">
+            {% endif %}
+            <span spellcheck="false" data-name="email" data-maxlength="254"
+            >{{ user.email if not empty(user.email) else '&nbsp;'|safe }}</span>
+        </div>
+        <div>
+            {% if 'U' in user.generalPrivilege %}
+                <h3 class="label-h3">{{ __('Password') }}</h3>
+                <button class="btn btn-orange" id="change-password-btn"
+                        data-old-password-requested="{{ 'false' if 'U' in user.passwordWithoutVerificationPrivilege else 'true' }}">{{ __('Change password') }}
+                </button>
+            {% endif %}
+        </div>
+        {% if isOwnProfile %}
+            <div>
+                <h3 class="label-h3">{{ __('Dark mode') }}</h3>
+                <label id="dark-mode-switch-container">
+                    <input id='dark-mode-toggle-checkbox' type='checkbox'>
+                    <div id='dark-mode-toggle-slot'>
+                        <div id='dark-mode-sun-icon-wrapper'>
+                            <img src="assets/general/dark-mode/sun-icon.svg" alt="sun" id="dark-mode-sun-icon">
+                        </div>
+                        <div id="dark-mode-toggle-button"></div>
+                        <div id='dark-mode-moon-icon-wrapper'>
+                            <img src="assets/general/dark-mode/moon-icon.svg" alt="sun" id="dark-mode-moon-icon">
+                        </div>
+                    </div>
+                </label>
+            </div>
+        {% endif %}
+        {% set dis = '' if 'U' in user.generalPrivilege else 'disabled' %}
+        <div id="language-switch-div">
+            <h3 class="label-h3">{{ __('Language') }}</h3>
+            <label class="form-radio-input">
+                <input type="radio" name="language" value="en_US" {{ 'checked' if user.language == 'en_US' else '' }}
+                        {{ dis }}>English
+            </label>
+            <label class="form-radio-input">
+                <input type="radio" name="language" value="de_CH" {{ 'checked' if user.language == 'de_CH' else '' }}
+                        {{ dis }}>Deutsch
+            </label>
+            <label class="form-radio-input">
+                <input type="radio" name="language" value="fr_CH" {{ 'checked' if user.language == 'fr_CH' else '' }}
+                        {{ dis }}>Français
+            </label>
+        </div>
+        <h3 class="label-h3">{{ __('Metadata') }}</h3>
+        <p class="secondary-text"><b>ID:</b> {{ user.id }}<br>
+            <b>{{ __('Created') }}:</b> {{ user.createdAt|safe }}<br>
+            <b>{{ __('Updated') }}:</b> {{ user.updatedAt|safe }}
+        </p>
+        {% if 'D' in user.generalPrivilege %}
+            <button class="btn btn-red" id="delete-user-btn">
+                <img class="icon-in-btn" src="assets/general/general-img/action/trash-icon.svg" alt="">
+                {{ __('Delete profile') if isOwnProfile else __('Delete user') }}
+            </button>
+        {% endif %}
+    </div>
+
+    <div id="user-activity-container">
+        <div id="user-activity-header">
+            <h2>{{ __('User activity') }}</h2>
+        </div>
+        <div id="user-activity-content">
+        </div>
+    </div>
+</div>
+
+<script id="page-translations" type="application/json">
+    {{ translations(['Change password', 'Old password', 'New password', 'Repeat new password', 'Are you sure that you want to delete this user?', 'Are you sure that you want to delete your profile?', 'You will be logged out and not be able to log in again.', 'Successfully changed password.', 'Are you sure that you want to delete this user?', 'Are you sure that you want to delete your profile?', 'You will be logged out and not be able to log in again.', 'Successfully changed password.']) }}
+
+
+</script>

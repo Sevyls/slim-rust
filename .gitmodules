@@ -1,0 +1,6 @@
+[submodule "bench/example-project/php"]
+	path = bench/example-project/php
+	url = https://github.com/samuelgfeller/slim-example-project.git
+[submodule "bench/cimaise/php"]
+	path = bench/cimaise/php
+	url = https://github.com/fabiodalez-dev/Cimaise.git

@@ -1,0 +1,3 @@
+{%- for s in stylesheets or [] %}<link rel="stylesheet" type="text/css" href="{{ s|safe }}{% if version %}?v={{ version|safe }}{% endif %}">{% endfor -%}
+{%- for s in scripts or [] %}<script defer src="{{ s|safe }}{% if version %}?v={{ version|safe }}{% endif %}"></script>{% endfor -%}
+{%- for s in jsModules or [] %}<script defer type="module" src="{{ s|safe }}{% if version %}?v={{ version|safe }}{% endif %}"></script>{% endfor -%}

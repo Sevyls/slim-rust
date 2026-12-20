@@ -1,0 +1,14 @@
+{% if throttleDelay is defined and throttleDelay is not none %}
+    <div class="error-div-below-form">
+        {% if formErrorMessage is not defined or formErrorMessage is none %}
+            <strong class="err-msg" id="throttle-delay-msg">Please {% if throttleDelay is number %}{{ __('wait %s', '<span class="throttle-time-span">' ~ throttleDelay ~ '</span>s') }}{% else %}{{ __('fill out the captcha') }}{% endif %} and try again.</strong>
+        {% endif %}
+        {% if throttleDelay == 'captcha' %}
+            <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+            <script>
+                // Display captcha
+                document.getElementById('recaptcha').style.display = 'inline';
+            </script>
+        {% endif %}
+    </div>
+{% endif %}

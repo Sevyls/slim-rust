@@ -1,0 +1,20 @@
+<h1>{{ __('Dashboard') }}</h1>
+<div id="dashboard-panel-toggle-buttons-div">
+    {% for d in dashboards %}<label class="checkbox-label dashboard-panel-toggle-btn" data-panel-id="{{ d.panelId }}">
+                <input type="checkbox" {{ 'checked' if d.panelId in enabledDashboards else '' }}><span>{{ d.title|safe }}</span>
+              </label>{% endfor %}
+</div>
+<div class="dashboard-panel-container">
+    {% for d in dashboards %}
+        <div class="panel-container {{ d.panelClass }}" id="{{ d.panelId }}">
+            <div class="panel-header">
+                <h2>{{ d.title|safe }}</h2>
+                <img class="toggle-panel-icon" src="assets/general/general-img/action/arrow-icon.svg"
+                     alt="toggle-open-close">
+            </div>
+            <div class="panel-content">
+                {{ d.panelHtmlContent|safe }}
+            </div>
+        </div>
+    {% endfor %}
+</div>

@@ -1,0 +1,13 @@
+[package]
+name = "slim-view"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+minijinja = { version = "3.1.0", features = ["serde"] }
+serde = "1.0.229"
+slim = { version = "0.1.0", path = "../slim" }
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["macros", "rt"] }

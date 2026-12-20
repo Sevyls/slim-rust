@@ -1,0 +1,23 @@
+<section id="error-inner-section">
+    <h1 id="error-status-code">{{ statusCode }}</h1>
+
+    <section id="error-description-section">
+        {% if statusCode == 404 %}{% set title = "Page not found" %}{% set message = __("Looks like you've ventured into uncharted territory. Please report the issue!") %}
+        {% elif statusCode == 403 %}{% set title = "Access forbidden" %}{% set message = __("You are not allowed to access this page. Please report the issue if you think this is \n                an error.") %}
+        {% elif statusCode == 400 %}{% set title = "The request is invalid" %}{% set message = __("There is something wrong with the request syntax. Please report the issue.") %}
+        {% elif statusCode == 422 %}{% set title = "Validation failed." %}{% set message = __("The server could not interpret the data it received. Please try again with valid data and\n                report the issue if it persists.") %}
+        {% elif statusCode == 500 %}{% set title = "Internal Server Error." %}{% set message = __("It's not your fault! The server has an internal error. <br> Please try again and \n                    report the issue if the problem persists.") %}
+        {% else %}{% set title = "An error occurred." %}{% set message = __("While it's unfortunate that an error exists, the silver lining is that it can be rectified! \n<br>Please try again and then contact us.") %}{% endif %}
+        <h2 id="error-reason-phrase">OOPS! {{ title }}</h2>
+        <p id="error-message">{{ message }}</p>
+        {% if exceptionMessage is not none %}<p id="server-message">Server message: {{ exceptionMessage }}</p>{% endif %}
+
+    </section>
+    <section id="error-btn-section">
+        <button onclick="window.history.go(-1); return false;" class="btn">Go back</button>
+        {% if errorReportEmailAddress is defined and errorReportEmailAddress is not none %}
+            <a href="mailto:{{ errorReportEmailAddress|safe }}?subject={{ emailSubject }}&body={{ __("This is what I did before the error happened:")|html }}" target="_blank" class="btn">
+                {{ __("Report the issue") }}</a>
+        {% endif %}
+    </section>
+</section>

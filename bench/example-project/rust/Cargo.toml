@@ -1,0 +1,27 @@
+[package]
+name = "slim-example-project"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "samuelgfeller/slim-example-project rebuilt on slim-rust (benchmark reference app)"
+
+# Its own workspace: sqlx and serde_json's preserve_order stay out of the core crates' builds.
+[workspace]
+
+[dependencies]
+slim = { path = "../../../crates/slim" }
+slim-view = { path = "../../../crates/slim-view" }
+minijinja = { version = "3.1.0", features = ["serde", "preserve_order"] }
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "mysql", "chrono", "derive"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+bcrypt = "0.19.3"
+getrandom = "0.4.3"
+regex = "1"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+[profile.release]
+debug = false

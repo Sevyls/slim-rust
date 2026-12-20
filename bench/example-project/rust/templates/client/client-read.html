@@ -1,0 +1,228 @@
+<script id="page-translations" type="application/json">
+    {{ translations(['Are you sure that you want to delete this client?', 'Are you sure that you want to restore this client?', 'Yes undelete']) }}
+
+</script>
+{% set c = clientReadData %}
+<data id="client-id" value="{{ c.id }}"></data>
+
+<div id="title-and-dropdown-flexbox">
+    <div id="outer-contenteditable-heading-container" data-deleted="{{ 1 if c.deletedAt else 0 }}">
+        <div class="inner-contenteditable-heading-div contenteditable-field-container" data-field-element="h1">
+            {% if 'U' in c.generalPrivilege %}
+                <!-- Img has to be before title because only the next sibling can be styled in css -->
+                <img src="assets/general/general-img/action/material-edit-icon.svg"
+                     class="contenteditable-edit-icon cursor-pointer"
+                     alt="Edit"
+                     id="edit-first-name-btn">
+            {% endif %}
+            <h1 data-name="first_name" data-minlength="2" data-maxlength="100" spellcheck="false">{{ c.firstName if not empty(c.firstName) else '&nbsp;'|safe }}</h1>
+        </div>
+        <div class="inner-contenteditable-heading-div contenteditable-field-container" data-field-element="h1">
+            {% if 'U' in c.generalPrivilege %}
+                <img src="assets/general/general-img/action/material-edit-icon.svg"
+                     class="contenteditable-edit-icon cursor-pointer"
+                     alt="Edit"
+                     id="edit-last-name-btn">
+            {% endif %}
+            <h1 data-name="last_name" data-minlength="2" data-maxlength="100" spellcheck="false">{{ c.lastName if not empty(c.lastName) else '&nbsp;'|safe }}</h1>
+        </div>
+    </div>
+    <!-- Status and assigned user select options containers -->
+    <div id="status-and-assigned-user-select-container">
+        <!-- Status select options-->
+        <div>
+            <label for="client-status" class="bigger-select-label">{{ __('Status') }}</label>
+            <select name="client_status_id" class="default-select bigger-select"
+                    {{ '' if 'U' in c.clientStatusPrivilege else 'disabled' }}>
+                <option value=""></option>
+                {% for id, name in dropdownValues.statuses %}<option value="{{ id }}" {{ 'selected' if id == c.clientStatusId else '' }}>{{ name }}</option>{% endfor %}
+            </select>
+        </div>
+
+        <!-- Assigned user select options-->
+        <div>
+            <label for="assigned-user-select" class="bigger-select-label">{{ __('Helper') }}</label>
+            <select name="user_id" class="default-select bigger-select" id="assigned-user-select"
+                    {{ '' if 'U' in c.assignedUserPrivilege else 'disabled' }}>
+                <option value=""></option>
+                {% for id, name in dropdownValues.users %}<option value="{{ id }}" {{ 'selected' if id == c.userId else '' }}>{{ name }}</option>{% endfor %}
+            </select>
+        </div>
+    </div>
+</div>
+
+<div id="main-note-div">
+    <div id="main-note-textarea-div">
+        <textarea name="message" class="auto-resize-textarea main-note-textarea"
+                  minlength="0" maxlength="1000"
+                  data-editable="{{ '1' if 'U' in c.mainNoteData.privilege else '0' }}"
+                  data-note-id="{{ c.mainNoteData.id if c.mainNoteData.id is not none else 'new-main - note' }}"
+                  placeholder="{{ __('No main note') }}"
+        >{{ c.mainNoteData.message }}</textarea>
+        <div class="circle-loader client-note">
+            <div class="checkmark draw"></div>
+        </div>
+    </div>
+
+</div>
+
+<div id="client-activity-personal-info-container">
+    <div id="client-note-wrapper" class="client-note-wrapper"
+         data-notes-amount="{{ c.notesAmount }}">
+        <div class="vertical-center" id="activity-header">
+            <h2>{{ __('Notes') }}</h2>
+            {% if 'C' in c.noteCreationPrivilege %}
+                <div class="plus-btn" id="create-note-btn"></div>
+            {% endif %}
+        </div>
+        <!--  Notes are populated here via ajax  -->
+    </div>
+    <div id="client-personal-info-container">
+        <div id="client-personal-info-flex-container" style="{{ '' if c.birthdate or c.sex or c.location or c.phone or c.email else 'opacity: 0;' }}">
+            <!-- Toggle edit icons on mobile if user has privilege to update something -->
+            {% if 'U' in c.generalPrivilege %}
+                <img src="assets/general/general-img/action/material-edit-icon.svg"
+                     class="contenteditable-edit-icon cursor-pointer" alt="Edit"
+                     id="toggle-personal-info-edit-icons">
+            {% endif %}
+            <!-- id prefix has to be the same as alt attr of personal-info-icon inside here but also available icons -->
+            <div id="birthdate-container" style="{{ '' if c.birthdate else 'display: none;' }}">
+                <!-- icon alt has to be the same as the input name -->
+                <img src="assets/general/general-img/personal-data-icons/birthdate-icon.svg"
+                     class="personal-info-icon default-icon" alt="birthdate">
+                <div class="partial-personal-info-and-edit-icon-div contenteditable-field-container"
+                     data-field-element="span"
+                     data-hide-if-empty="true">
+                    {% if 'U' in c.generalPrivilege %}
+                        <img src="assets/general/general-img/action/material-edit-icon.svg"
+                             class="contenteditable-edit-icon cursor-pointer" alt="Edit"
+                             id="edit-birthdate-btn">
+                    {% endif %}
+                    <span spellcheck="false" data-name="birthdate" data-maxlength="254"
+                          class="contenteditable-placeholder" data-placeholder="dd.mm.yyyy"
+                    >{% if c.birthdate %}{{ c.birthdateFormatted }}<span id="age-sub-span"
+                            >&nbsp; • &nbsp;{{ c.age }}</span>{% endif %}</span>
+                </div>
+            </div>
+            <div id="sex-container" style="{{ '' if c.sex else 'display: none;' }}">
+                <!-- icon alt has to be the same as the input name -->
+                <img src="assets/general/general-img/personal-data-icons/gender-icon.svg"
+                     class="personal-info-icon default-icon" alt="sex">
+                <div class="partial-personal-info-and-edit-icon-div contenteditable-field-container"
+                     data-field-element="select"
+                     data-hide-if-empty="true">
+                    {% if 'U' in c.generalPrivilege %}
+                        <img src="assets/general/general-img/action/material-edit-icon.svg"
+                             class="contenteditable-edit-icon cursor-pointer" alt="Edit"
+                             id="edit-sex-btn">
+                        <select name="sex" class="default-select" id="sex-select">
+                            <option value=""></option>
+                            {% for id, name in dropdownValues.sexes %}<option value="{{ id }}" {{ 'selected' if id == c.sex else '' }}>{{ name }}</option>{% endfor %}
+                        </select>
+                    {% endif %}
+
+                    <span spellcheck="false" data-name="sex" data-maxlength="254"
+                    >{{ c.sexName if c.sex else '' }}</span>
+                </div>
+            </div>
+            <a href="https://www.google.ch/maps/search/{{ c.location }}" target="_blank"
+               id="location-container" style="{{ '' if c.location else 'display: none;' }}">
+                <!-- icon alt has to be the same as the input name -->
+                <img src="assets/general/general-img/personal-data-icons/location-icon.svg"
+                     class="personal-info-icon default-icon" alt="location">
+                <div class="partial-personal-info-and-edit-icon-div contenteditable-field-container"
+                     data-field-element="a-span"
+                     data-hide-if-empty="true">
+                    {% if 'U' in c.generalPrivilege %}
+                        <img src="assets/general/general-img/action/material-edit-icon.svg"
+                             class="contenteditable-edit-icon cursor-pointer" alt="Edit"
+                             id="edit-location-btn">
+                    {% endif %}
+                    <span data-name="location" data-minlength="2" data-maxlength="100" spellcheck="false">{{ c.location }}</span>
+                </div>
+            </a>
+            <a href="tel:{{ c.phone }}" target="_blank" rel="noopener"
+               id="phone-container" style="{{ '' if c.phone else 'display: none;' }}">
+                <!-- icon alt has to be the same as the input name -->
+                <img src="assets/general/general-img/personal-data-icons/phone-icon.svg"
+                     class="personal-info-icon default-icon" alt="phone">
+                <div class="partial-personal-info-and-edit-icon-div contenteditable-field-container"
+                     data-field-element="a-span"
+                     data-hide-if-empty="true">
+                    {% if 'U' in c.generalPrivilege %}
+                        <img src="assets/general/general-img/action/material-edit-icon.svg"
+                             class="contenteditable-edit-icon cursor-pointer" alt="Edit"
+                             id="edit-phone-btn">
+                    {% endif %}
+                    <span data-name="phone" data-minlength="3" data-maxlength="20" spellcheck="false">{{ c.phone }}</span>
+                </div>
+            </a>
+            <a href="mailto:{{ c.email }}" target="_blank" rel="noopener"
+               id="email-container" style="{{ '' if c.email else 'display: none;' }}">
+                <!-- icon alt has to be the same as the input name -->
+                <img src="assets/general/general-img/personal-data-icons/email-icon.svg"
+                     class="personal-info-icon default-icon" alt="email">
+                <div id="email-div" class="partial-personal-info-and-edit-icon-div contenteditable-field-container"
+                     data-field-element="a-span"
+                     data-hide-if-empty="true">
+                    {% if 'U' in c.generalPrivilege %}
+                        <img src="assets/general/general-img/action/material-edit-icon.svg"
+                             class="contenteditable-edit-icon cursor-pointer" alt="Edit"
+                             id="edit-email-btn">
+                    {% endif %}
+                    <span id="email-prefix" spellcheck="false" data-name="email" data-maxlength="254"
+                    >{% if c.emailParts %}{{ c.emailParts[0] }}<br>@{{ c.emailParts[1] if c.emailParts|length > 1 else '' }}{% endif %}</span>
+                </div>
+            </a>
+            <div id="vigilance_level-container" style="{{ '' if c.vigilanceLevel else 'display: none;' }}">
+                <!-- icon alt has to be the same as the input name -->
+                <img src="assets/general/general-img/personal-data-icons/warning-icon.svg"
+                     class="personal-info-icon default-icon" alt="vigilance_level">
+                <div class="partial-personal-info-and-edit-icon-div contenteditable-field-container"
+                     data-field-element="select"
+                     data-hide-if-empty="true">
+                    {% if 'U' in c.generalPrivilege %}
+                        <img src="assets/general/general-img/action/material-edit-icon.svg"
+                             class="contenteditable-edit-icon cursor-pointer" alt="Edit"
+                             id="edit-vigilance-level-btn">
+                        <select name="vigilance_level" class="default-select" id="vigilance-level-select">
+                            <option value=""><!-- is nullable --></option>
+                            {% for id, name in dropdownValues.vigilanceLevel %}<option value="{{ id }}" {{ 'selected' if id == c.vigilanceLevel else '' }}>{{ name }}</option>{% endfor %}
+                        </select>
+                    {% endif %}
+                    <span spellcheck="false" data-maxlength="254"
+                    >{{ c.vigilanceLevelName if c.vigilanceLevel else '' }}</span>
+                </div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        {% if 'U' in c.generalPrivilege %}
+            <div id="add-client-personal-info-div">
+                <img src="assets/general/general-img/action/plus-icon.svg" id="toggle-personal-info-icons"
+                     class="default-icon" alt="add info">
+
+                {% if 'D' in c.generalPrivilege %}{% if c.deletedAt %}<img src = "assets/general/general-img/action/undelete-icon.svg"
+                    class="default-icon personal-info-icon permanently-in-available-icon-div" id="undelete-client-btn"
+                    alt="undelete">{% else %}<img src = "assets/general/general-img/action/trash-icon.svg"
+                        class="personal-info-icon permanently-in-available-icon-div default-icon"
+                        id="delete-client-btn" alt="delete">{% endif %}{% endif %}
+
+                <!-- alt has to be exactly the same as the field name.
+                The field container id has to be "[alt]-container".
+                The edit icon image in the existing container has to have the same alt as the name as well. -->
+                <img src="assets/general/general-img/personal-data-icons/birthdate-icon.svg"
+                     class="personal-info-icon default-icon" alt="birthdate">
+                <img src="assets/general/general-img/personal-data-icons/gender-icon.svg"
+                     class="personal-info-icon default-icon" alt="sex">
+                <img src="assets/general/general-img/personal-data-icons/location-icon.svg"
+                     class="personal-info-icon default-icon" alt="location">
+                <img src="assets/general/general-img/personal-data-icons/phone-icon.svg"
+                     class="personal-info-icon default-icon" alt="phone">
+                <img src="assets/general/general-img/personal-data-icons/email-icon.svg"
+                     class="personal-info-icon default-icon" alt="email">
+                <img src="assets/general/general-img/personal-data-icons/warning-icon.svg"
+                     class="personal-info-icon default-icon" alt="vigilance_level">
+            </div>
+        {% endif %}
+    </div>
+</div>

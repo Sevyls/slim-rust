@@ -1,0 +1,44 @@
+<aside id="nav-container">
+    <nav>
+        <a href="{{ url_for('home-page') }}"
+            {{ 'class="is-active"'|safe if currRouteName == 'home-page' else '' }}>
+            <img src="assets/navbar/img/gallery-tiles.svg" alt="Dashboard">
+            <img src="assets/navbar/img/gallery-tiles-half-filled.svg" alt="Dashboard">
+            <span class="nav-span">{{ __('Dashboard') }}</span>
+        </a>
+        <a href="{{ url_for('client-list-page') }}"
+            {{ 'class="is-active"'|safe if currRouteName in ['client-list-page', 'client-read-page'] else '' }}>
+            <img src="assets/navbar/img/people.svg" alt="Non-assigned">
+            <img src="assets/navbar/img/people-filled.svg" alt="People">
+            <span class="nav-span">{{ __('Clients') }}</span>
+        </a>
+        <a href="{{ url_for('profile-page') }}"
+            {{ 'class="is-active"'|safe if currRouteName == 'profile-page' else '' }}>
+            <img src="assets/navbar/img/user-icon.svg" alt="Profile">
+            <img src="assets/navbar/img/user-icon-filled.svg" alt="Profile">
+            <span class="nav-span">{{ __('Profile') }}</span>
+        </a>
+        {% if userListAuthorization %}
+            <a href="{{ url_for('user-list-page') }}"
+                {{ 'class="is-active"'|safe if currRouteName in ['user-list-page', 'user-read-page'] else '' }}>
+                <img src="assets/navbar/img/users.svg" alt="Users">
+                <img src="assets/navbar/img/users-filled.svg" alt="Users">
+                <span class="nav-span">{{ __('Users') }}</span>
+            </a>
+        {% endif %}
+        <a href="{{ url_for('logout') }}"
+            {{ 'class="is-active"'|safe if currRouteName == 'logout' else '' }}>
+            <img src="assets/navbar/img/logout.svg" alt="Logout">
+            <img src="assets/navbar/img/logout-filled.svg" alt="Logout">
+            <span class="nav-span">{{ __('Logout') }}</span>
+        </a>
+    </nav>
+    <div id="nav-mobile-toggle-icon">
+        <div id="nav-burger-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</aside>

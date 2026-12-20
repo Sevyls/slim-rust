@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--  Trailing slash has to be avoided on asset paths. Otherwise, <base> does not work  -->
+    <base href="{{ basePath }}/"/>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon"/>
+    {% with stylesheets = ['assets/general/page-component/flash-message/flash-message.css', 'assets/general/page-component/form/form.css', 'assets/general/general-css/layout.css', 'assets/general/general-css/general.css', 'assets/general/general-css/colors.css', 'assets/general/general-font/fonts.css', 'assets/authentication/login.css'],
+            scripts = [],
+            jsModules = ['assets/general/general-js/initialization.js', 'assets/authentication/login-main.js'] %}{% include "layout/assets.html" %}{% endwith %}
+
+    <title>Login - {{ config.app_name }}</title>
+
+</head>
+<body>
+{% include "layout/flash-messages.html" %}
+
+<h2>{{ config.app_name }}</h2>
+
+<!-- If error flash array is not empty, error class is added to div -->
+<div class="page-form-container {{ ' invalid-form' if formError is defined and formError is not none else '' }}" id="login-form-container">
+    <form action="{{ url_for('login-submit', {}, queryParams or {}) }}"
+          id="login-form" class="form" method="post" autocomplete="on">
+
+        {% if formErrorMessage is defined and formErrorMessage is not none %}<strong id="form-general-error-msg" class="error-panel">{{ formErrorMessage|safe }}</strong>{% endif %}
+
+        <!-- ===== Email ===== -->
+        <div class="form-input-div {{ ' input-group-error' if validation and validation.email else '' }}">
+            <label for="email-input">{{ __('E-Mail') }}</label>
+            <input type="email" name="email"
+                   maxlength="254" id="email-input"
+                   required value="{{ preloadValues.email if preloadValues and preloadValues.email is not none else '' }}">
+            {% if validation and validation.email %}<strong class="err-msg">{{ validation.email[0] }}</strong>{% endif %}
+            <span class="subdued-text content-below-input cursor-pointer" id="discrete-login-toggle-btn">
+                {{ __('Login') }}</span>
+        </div>
+
+        <!-- ===== PASSWORD ===== -->
+        <div id="password-input-div"
+             class="form-input-div{{ ' input-group-error' if validation and validation.password else '' }}">
+            <label for="password-input">{{ __('Password') }}</label>
+            <input type="password" id="password-input" name="password" minlength="3" required>
+            {% if validation and validation.password %}<strong class="err-msg">{{ validation.password[0] }}</strong>{% endif %}
+            <span class="subdued-text content-below-input cursor-pointer"
+                  id="password-forgotten-btn">{{ __('Password forgotten') }}</span>
+        </div>
+        <div class="clearfix"></div>
+        <!-- reCaptcha -->
+        <div class="g-recaptcha" id="recaptcha" data-sitekey="6LcctKoaAAAAAAcqzzgz-19OULxNxtwNPPS35DOU"></div>
+        <input type="submit" class="submit-btn" id="submitBtnLogin" value="{{ __('Login') }}"
+               data-request-password-label="{{ __('Request password') }}">
+        {% include "layout/request-throttle.html" %}
+    </form>
+</div>
+</body>
+</html>

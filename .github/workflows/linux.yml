@@ -1,0 +1,45 @@
+name: Linux build and benchmark smoke tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Install Podman
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y podman
+      - name: Prepare disposable checkout
+        run: |
+          mkdir -p "$RUNNER_TEMP/slim-linux"
+          tar --exclude=.git --exclude=target -cf - . | tar -xf - -C "$RUNNER_TEMP/slim-linux"
+      - name: Start Podman containers
+        run: |
+          podman create --name slim-linux-ci \
+            -v "$RUNNER_TEMP/slim-linux:/workspace:rw" -w /workspace \
+            docker.io/library/rust:1 sleep infinity
+          podman start slim-linux-ci
+          podman run -d --name slim-linux-mysql --network container:slim-linux-ci \
+            -e MYSQL_ROOT_PASSWORD=podman-bench-test docker.io/library/mysql:8.4 \
+            --port=23306 --bind-address=127.0.0.1 --mysqlx=OFF
+      - name: Build and run benchmark smoke tests
+        run: podman exec slim-linux-ci bash bench/linux-ci.sh
+      - name: Container logs on failure
+        if: failure()
+        run: podman logs slim-linux-mysql || true
+      - name: Stop test containers
+        if: always()
+        run: |
+          podman rm -f -v slim-linux-mysql || true
+          podman rm -f -v slim-linux-ci || true

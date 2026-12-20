@@ -1,0 +1,55 @@
+metadata:
+  source_plan: ../PLAN-full-port.md
+  target_tasks: ../PLAN-full-port.md#implementation-steps-and-tasks
+  status: planning-only
+summary:
+  total_plan_items: 19
+  covered_plan_items: 19
+  missing_plan_items: 0
+  coverage_percentage: 100.0
+  total_tasks_generated: 22
+  orphan_tasks: 0
+phases:
+  - phase_id: Phase-0
+    items:
+      - {item_id: "0.1", tasks: [T001, T002, T005]}
+      - {item_id: "0.2", tasks: [T003, T005]}
+      - {item_id: "0.3", tasks: [T004, T005]}
+  - phase_id: Phase-1
+    items:
+      - {item_id: "1.1", tasks: [T006, T007]}
+  - phase_id: Phase-2
+    items:
+      - {item_id: "2.1", tasks: [T008]}
+      - {item_id: "2.2", tasks: [T009]}
+      - {item_id: "2.3", tasks: [T010]}
+  - phase_id: Phase-3
+    items:
+      - {item_id: "3.1", tasks: [T011]}
+      - {item_id: "3.2", tasks: [T012]}
+  - phase_id: Phase-4
+    items:
+      - {item_id: "4.1", tasks: [T013]}
+      - {item_id: "4.2", tasks: [T014]}
+  - phase_id: Phase-5
+    items:
+      - {item_id: "5.1", tasks: [T015]}
+      - {item_id: "5.2", tasks: [T016]}
+  - phase_id: Phase-6
+    items:
+      - {item_id: "6.1", tasks: [T017]}
+      - {item_id: "6.2", tasks: [T018]}
+  - phase_id: Phase-7
+    items:
+      - {item_id: "7.1", tasks: [T019]}
+      - {item_id: "7.2", tasks: [T020]}
+  - phase_id: Phase-8
+    items:
+      - {item_id: "8.1", tasks: [T021]}
+      - {item_id: "8.2", tasks: [T022]}
+missing_plan_items: []
+orphan_tasks: []
+validation:
+  passed: true
+  warnings:
+    - Traceability does not establish that G0 or any implementation task has passed.
