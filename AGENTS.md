@@ -18,7 +18,7 @@ A Rust port of Slim 4 (slimphp/Slim 4.x). Slim's behavior is the spec: when in d
 ## Checks (all must pass)
 ```bash
 cargo test --workspace --all-features
-cargo test -p slim --no-default-features
+cargo test -p slimframework --no-default-features
 cargo clippy --workspace --all-targets --all-features -- -D warnings
 RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --all-features
 scripts/spec-coverage.sh

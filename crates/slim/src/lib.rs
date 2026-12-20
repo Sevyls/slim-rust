@@ -4,6 +4,19 @@
 //! routing (FastRoute patterns, groups, named routes), LIFO middleware, error handling and
 //! body parsing, on hyper and tokio.
 //!
+//! ## Getting started
+//!
+//! Build an application by registering routes and middleware, then run it or handle requests
+//! directly in tests. See the [complete manual](https://github.com/Sevyls/slim-rust/blob/main/docs/README.md),
+//! beginning with [Getting started](https://github.com/Sevyls/slim-rust/blob/main/docs/GUIDE.md)
+//! and [Concepts and lifecycle](https://github.com/Sevyls/slim-rust/blob/main/docs/CONCEPTS.md).
+//! The manual also covers [routing](https://github.com/Sevyls/slim-rust/blob/main/docs/ROUTING.md),
+//! [HTTP requests and responses](https://github.com/Sevyls/slim-rust/blob/main/docs/HTTP.md),
+//! [middleware](https://github.com/Sevyls/slim-rust/blob/main/docs/MIDDLEWARE.md),
+//! [error handling](https://github.com/Sevyls/slim-rust/blob/main/docs/ERRORS.md),
+//! [dependency injection](https://github.com/Sevyls/slim-rust/blob/main/docs/CONTAINER.md),
+//! and [templates](https://github.com/Sevyls/slim-rust/blob/main/docs/VIEWS.md).
+//!
 //! ```no_run
 //! use slim::prelude::*;
 //!
@@ -18,7 +31,23 @@
 //! }
 //! ```
 //!
-//! See `docs/SPEC.md` for the behavior catalogue and the differences from PHP Slim.
+//! ## Crate overview
+//!
+//! [`App`] owns route registration, middleware, and a type-keyed [`Container`]. Handlers use
+//! request extractors such as [`Path`], [`Query`], [`Json`] and [`Inject`], and return values
+//! convertible to [`Response`]. [`App::handle`] runs the same pipeline as the server without
+//! opening a socket; [`App::run`] serves HTTP.
+//!
+//! The optional `slim-view` crate adds MiniJinja templates. See the
+//! [behavior catalogue and PHP Slim differences](https://github.com/Sevyls/slim-rust/blob/main/docs/SPEC.md)
+//! for the behavior of this checkout.
+//!
+//! ## Dependency injection
+//!
+//! The container stores shared values by Rust type, supports lazy factories, and can resolve
+//! [`FromContainer`] types. Handlers can request a service with [`Inject`], or use
+//! [`Container`] directly. The [dependency injection chapter](https://github.com/Sevyls/slim-rust/blob/main/docs/CONTAINER.md)
+//! describes service registration, action resolution, and deferred middleware.
 
 mod app;
 mod container;

@@ -1,0 +1,18 @@
+# Summary
+
+- [Slim-rust documentation](README.md)
+- [Getting started](GUIDE.md)
+- [Concepts and lifecycle](CONCEPTS.md)
+- [Routing](ROUTING.md)
+- [HTTP requests and responses](HTTP.md)
+- [Middleware](MIDDLEWARE.md)
+- [Error handling](ERRORS.md)
+- [Dependency injection](CONTAINER.md)
+- [Templates](VIEWS.md)
+- [Deployment](DEPLOYMENT.md)
+- [Recipes](RECIPES.md)
+- [API reference](API.md)
+- [PHP Slim compatibility](COMPATIBILITY.md)
+- [Contributing](CONTRIBUTING.md)
+- [Specification](SPEC.md)
+- [Architecture plan](PLAN.md)

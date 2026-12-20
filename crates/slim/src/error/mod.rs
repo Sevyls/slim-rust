@@ -1,5 +1,9 @@
-//! Errors: the [`Error`] type every handler and middleware returns, and [`HttpError`],
-//! the port of Slim's `HttpException` hierarchy.
+//! Errors: the [`Error`] type returned by handlers and middleware, and [`HttpError`] for
+//! Slim-style HTTP status errors. [`ErrorMatch`] replaces PHP's exception subclass matching.
+//!
+//! See the [error handling chapter](https://github.com/Sevyls/slim-rust/blob/main/docs/ERRORS.md)
+//! for middleware setup, status errors, custom handlers, renderers, and logging. Middleware
+//! ordering is covered in the [middleware chapter](https://github.com/Sevyls/slim-rust/blob/main/docs/MIDDLEWARE.md).
 
 mod handler;
 mod middleware;

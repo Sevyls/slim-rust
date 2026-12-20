@@ -1,4 +1,9 @@
-//! HTTP message types: the PSR-7 equivalents.
+//! HTTP message types: Rust's PSR-7-inspired requests, responses, bodies, and uploads.
+//!
+//! The [HTTP requests and responses chapter](https://github.com/Sevyls/slim-rust/blob/main/docs/HTTP.md)
+//! describes extractors, body parsing, uploads, response helpers, and server behavior.
+//! Handler signatures and route inputs are covered in the
+//! [routing chapter](https://github.com/Sevyls/slim-rust/blob/main/docs/ROUTING.md).
 
 mod body;
 mod request;

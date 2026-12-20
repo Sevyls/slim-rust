@@ -5,7 +5,7 @@ edition = "2024"
 publish = false
 
 [dependencies]
-slim = { path = "../../crates/slim" }
+slim = { package = "slimframework", path = "../../crates/slim" }
 serde_json = "1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 hyper = { version = "1", features = ["server", "http1"] }

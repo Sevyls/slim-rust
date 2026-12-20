@@ -26,7 +26,7 @@ dependencies = [
  "hyper",
  "hyper-util",
  "serde_json",
- "slim",
+ "slimframework",
  "tokio",
 ]
 
@@ -501,7 +501,33 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 
 [[package]]
-name = "slim"
+name = "slim-cli"
+version = "0.1.0"
+
+[[package]]
+name = "slim-skeleton"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "slimframework",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "slim-view"
+version = "0.1.0"
+dependencies = [
+ "minijinja",
+ "serde",
+ "slimframework",
+ "tokio",
+]
+
+[[package]]
+name = "slimframework"
 version = "0.1.0"
 dependencies = [
  "bytes",
@@ -521,32 +547,6 @@ dependencies = [
  "tower",
  "tower-http",
  "tracing",
-]
-
-[[package]]
-name = "slim-cli"
-version = "0.1.0"
-
-[[package]]
-name = "slim-skeleton"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "slim",
- "tokio",
- "tracing",
- "tracing-subscriber",
-]
-
-[[package]]
-name = "slim-view"
-version = "0.1.0"
-dependencies = [
- "minijinja",
- "serde",
- "slim",
- "tokio",
 ]
 
 [[package]]

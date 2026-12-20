@@ -37,12 +37,41 @@ const FILES: &[(&str, &str)] = skeleton![
 const USAGE: &str = "Usage: slim new <dir>\n\nCreates a new slim application (a Slim-Skeleton port) in <dir>.";
 
 /// Rewrites a skeleton file for the new project.
-fn render(content: &str, package: &str, slim_path: &Path) -> String {
+fn render(content: &str, package: &str, slim_path: Option<&Path>) -> String {
+    let slim_dependency = match slim_path {
+        Some(path) => format!(
+            r#"slim = {{ package = "slimframework", path = {:?} }}"#,
+            path.display().to_string()
+        ),
+        None => format!(
+            r#"slim = {{ package = "slimframework", version = {:?} }}"#,
+            env!("CARGO_PKG_VERSION")
+        ),
+    };
     content
         .replace("slim-skeleton", package)
         .replace("slim_skeleton", &package.replace('-', "_"))
-        // ponytail: path dependency on this checkout; switch to `slim = "x.y"` once published.
-        .replace(r#"path = "../crates/slim""#, &format!("path = {:?}", slim_path.display().to_string()))
+        .replace(
+            r#"slim = { package = "slimframework", path = "../crates/slim" }"#,
+            &slim_dependency,
+        )
+}
+
+fn local_slim_path() -> Option<PathBuf> {
+    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../slim").canonicalize().ok()?;
+    let manifest = std::fs::read_to_string(path.join("Cargo.toml")).ok()?;
+    let mut in_package_section = false;
+
+    for line in manifest.lines() {
+        let line = line.trim();
+        if line.starts_with('[') {
+            in_package_section = line == "[package]";
+        } else if in_package_section && line == r#"name = "slimframework""# {
+            return Some(path);
+        }
+    }
+
+    None
 }
 
 fn package_name(dir: &Path) -> Option<String> {
@@ -57,12 +86,12 @@ fn create(dir: &Path) -> Result<(), String> {
         return Err(format!("{} exists and is not empty", dir.display()));
     }
     let package = package_name(dir).ok_or_else(|| format!("cannot derive a crate name from {}", dir.display()))?;
-    let slim_path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../slim");
-    let slim_path = slim_path.canonicalize().unwrap_or(slim_path);
+    let slim_path = local_slim_path();
     for (path, content) in FILES {
         let target = dir.join(path);
         std::fs::create_dir_all(target.parent().unwrap()).map_err(|e| e.to_string())?;
-        std::fs::write(&target, render(content, &package, &slim_path)).map_err(|e| format!("{}: {e}", target.display()))?;
+        std::fs::write(&target, render(content, &package, slim_path.as_deref()))
+            .map_err(|e| format!("{}: {e}", target.display()))?;
     }
     Ok(())
 }
@@ -99,10 +128,23 @@ mod tests {
         assert_eq!(package_name(Path::new("/tmp/My App")).as_deref(), Some("my-app"));
         assert_eq!(package_name(Path::new("1bad")), None);
         let cargo = FILES.iter().find(|(p, _)| *p == "Cargo.toml").unwrap().1;
-        let out = render(cargo, "my-app", Path::new("/x/slim"));
-        assert!(out.contains(r#"name = "my-app""#) && out.contains(r#"slim = { path = "/x/slim" }"#), "{out}");
+        let out = render(cargo, "my-app", None);
+        assert!(
+            out.contains(r#"name = "my-app""#)
+                && out.contains(&format!(
+                    r#"slim = {{ package = "slimframework", version = "{}" }}"#,
+                    env!("CARGO_PKG_VERSION")
+                ))
+                && !out.contains("path = "),
+            "{out}"
+        );
+        let local = render(cargo, "my-app", Some(Path::new("/x/slim")));
+        assert!(
+            local.contains(r#"slim = { package = "slimframework", path = "/x/slim" }"#),
+            "{local}"
+        );
         let main = FILES.iter().find(|(p, _)| *p == "src/main.rs").unwrap().1;
-        assert!(render(main, "my-app", Path::new("/x")).contains("use my_app::app"));
+        assert!(render(main, "my-app", None).contains("use my_app::app"));
     }
 
     #[test]

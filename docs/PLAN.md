@@ -239,7 +239,7 @@ Honest comparison with PHP (also goes into the README): the API is as small as S
   - `settings` from env with defaults (displayErrorDetails, logError, logErrorDetails, logger)
   - routes: `OPTIONS /{routes:.*}`, `GET /` "Hello world!", group `/users` with `''` and `/{id}`
 - SK-2 Skeleton tests port Slim-Skeleton's tests (action payload, list/view user, 404 for an unknown user).
-- SK-3 `slim new <name>` writes the embedded skeleton, renames the package, and points the `slim` dependency at this checkout (path dep; switch to the version once published).
+- SK-3 `slim new <name>` writes the embedded skeleton and renames the package. It uses this checkout's `slimframework` path when available, otherwise the matching registry version.
 - SK-4 `AGENTS.md` + `.claude/skills/slim/SKILL.md` in the skeleton: conventions for agents (where routes and actions go, the handler/extractor rules, error types, how to test via `app.handle`). This is the "intelligence cache" part, as Laravel Rust does.
 
 ---

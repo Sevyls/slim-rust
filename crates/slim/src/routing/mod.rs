@@ -1,4 +1,8 @@
-//! Routing: collector, groups, FastRoute dispatcher, URL generation and route context.
+//! Routing: route registration, groups, FastRoute dispatch, URL generation, and route context.
+//!
+//! The [routing chapter](https://github.com/Sevyls/slim-rust/blob/main/docs/ROUTING.md) covers
+//! route patterns, matching, groups, names, URL generation, and base paths. For handler inputs
+//! and request data, see the [HTTP chapter](https://github.com/Sevyls/slim-rust/blob/main/docs/HTTP.md).
 
 mod context;
 pub mod fastroute;

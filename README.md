@@ -1,15 +1,17 @@
 # slim-rust
 
-[Slim 4](https://www.slimframework.com) for Rust: the same small micro-framework, with the same
-names and semantics (FastRoute patterns, groups, named routes, LIFO middleware, error middleware
-with content negotiation, body parsing), running async on hyper + tokio.
+[Slim 4](https://www.slimframework.com) concepts and core behavior ported to Rust:
+FastRoute-style patterns, groups, named routes, LIFO middleware, error middleware
+with content negotiation and body parsing, running async on Hyper and Tokio.
+Rust-specific differences and unsupported PHP features are documented in the
+[compatibility guide](docs/COMPATIBILITY.md) and [SPEC](docs/SPEC.md).
 
 > A framework is an intelligence cache. If you (or your agent) know Slim, you already know this.
 
 | Crate | What it ports |
 |---|---|
 | [`crates/slim`](crates/slim) | `slimphp/Slim` 4.x core + `slim/http` request/response helpers |
-| [`crates/slim-view`](crates/slim-view) | `slim/twig-view`, on [minijinja](https://docs.rs/minijinja) (Jinja2 ≈ Twig) |
+| [`crates/slim-view`](crates/slim-view) | Optional MiniJinja views with selected Twig-like usage; not a full Twig port |
 | [`crates/slim-cli`](crates/slim-cli) | `composer create-project slim/slim-skeleton` → `slim new` |
 | [`skeleton`](skeleton) | `slim/slim-skeleton` (actions, domain, repositories, JSON errors, tests, agent skill) |
 
@@ -165,6 +167,10 @@ measurements, parity checks and limitations.
 
 ## Docs
 
+- [Published documentation](https://sevyls.github.io/slim-rust/): user handbook and Rust API reference
+- [Slim-rust documentation](docs/README.md): complete user guide, feature reference and
+  compatibility notes
+- [Getting started](docs/GUIDE.md): build, test and deploy a first slim-rust application
 - [docs/PLAN.md](docs/PLAN.md): architecture and the PHP → Rust type mapping
 - [docs/SPEC.md](docs/SPEC.md): the requirement catalogue (every ID is covered by a test, checked by
   `scripts/spec-coverage.sh`) and the deliberate deviations from Slim

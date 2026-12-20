@@ -1,7 +1,13 @@
 //! # slim-view
 //!
-//! Templates for slim apps, the counterpart of `slim/twig-view`, built on
-//! [minijinja](https://docs.rs/minijinja) (Jinja2 syntax, very close to Twig).
+//! Templates for slim apps, inspired by `slim/twig-view`, built on
+//! [MiniJinja](https://docs.rs/minijinja) (similar syntax, but not a complete Twig port).
+//! It is an optional integration: `slim` itself does not depend on this crate.
+//!
+//! The [templates and views chapter](https://github.com/Sevyls/slim-rust/blob/main/docs/VIEWS.md)
+//! explains setup, rendering, URL helpers, and differences from Twig. See also the
+//! [getting-started guide](https://github.com/Sevyls/slim-rust/blob/main/docs/GUIDE.md#7-html-templates)
+//! for adding `slim-view` to an application.
 //!
 //! ```
 //! use slim::prelude::*;

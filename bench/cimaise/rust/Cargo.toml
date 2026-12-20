@@ -8,7 +8,7 @@ publish = false
 [workspace]
 
 [dependencies]
-slim = { path = "../../../crates/slim", features = ["multipart"] }
+slim = { package = "slimframework", path = "../../../crates/slim", features = ["multipart"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 httpdate = "1"

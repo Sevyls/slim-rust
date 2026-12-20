@@ -1,4 +1,10 @@
-//! Middleware (PSR-15) and the LIFO middleware dispatcher.
+//! Slim-style asynchronous middleware and the LIFO middleware dispatcher.
+//!
+//! The [middleware chapter](https://github.com/Sevyls/slim-rust/blob/main/docs/MIDDLEWARE.md)
+//! explains registration and execution order, route and group middleware, body parsing,
+//! method override, and optional Tower integration. Related topics:
+//! [HTTP and body parsing](https://github.com/Sevyls/slim-rust/blob/main/docs/HTTP.md) and
+//! [error handling](https://github.com/Sevyls/slim-rust/blob/main/docs/ERRORS.md).
 
 mod body_parsing;
 mod content_length;

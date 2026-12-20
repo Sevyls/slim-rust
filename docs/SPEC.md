@@ -172,7 +172,7 @@ A custom message keeps the default title. `set_title` and `set_description` exis
 ## SK — Skeleton and CLI
 - **SK-1** `skeleton/` mirrors Slim-Skeleton: settings, dependencies, repositories, middleware, routes, actions, HttpErrorHandler, domain, in-memory persistence.
 - **SK-2** Skeleton tests: `/` returns hello, `/users` lists users, `/users/1` shows a user, an unknown user → JSON ActionError 404.
-- **SK-3** `slim new <dir>` writes the embedded skeleton and renames the package.
+- **SK-3** `slim new <dir>` writes the embedded skeleton, renames the package, and uses the checkout's core path when available; otherwise it uses the matching `slimframework` registry version.
 - **SK-4** The skeleton ships `AGENTS.md` and `.claude/skills/slim/SKILL.md`.
 
 ## Deviations from PHP Slim
