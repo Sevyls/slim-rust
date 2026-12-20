@@ -8,7 +8,7 @@ handlers, middleware and templates must be written or ported to Rust.
 
 | Slim 4 / PHP | slim-rust |
 |---|---|
-| Composer package | Cargo crate / local checkout |
+| Composer package | Cargo crate |
 | `AppFactory::create()` | `App::new()` |
 | `App::run()` | `App::run(addr).await` |
 | Route closure `(Request, Response, args)` | Async handler with typed request extractors |
@@ -53,13 +53,10 @@ relevant chapter and SPEC entry before relying on PHP edge-case behavior.
 
 ## Distribution and project setup
 
-When built from a source checkout, the CLI generator uses that checkout's
-`slimframework` path. When installed as a published CLI, it writes a dependency
-on the matching `slimframework` registry version. `slim-view` examples in this
-repository use a path dependency; published applications should use its
-registry package when available. Publishing the core crate is still required
-before registry-generated apps can build. The CLI package also needs its
-embedded skeleton files included within its package before it can be published.
+Install `slimframework`, `slim-view` and `slim-cli` from crates.io. The
+published CLI generates a dependency on the matching `slimframework` registry
+version and includes the skeleton files. When the CLI is built from a source
+checkout, it uses that checkout's framework path when available.
 
 For current installation and project structure, see [Getting started](GUIDE.md).
 

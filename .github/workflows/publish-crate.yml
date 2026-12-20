@@ -1,4 +1,4 @@
-name: Publish slimframework
+name: Publish crates
 
 on:
   push:
@@ -17,6 +17,8 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    outputs:
+      package: ${{ steps.release.outputs.package }}
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -25,12 +27,20 @@ jobs:
         with:
           tool: mdbook@0.4.52
       - name: Verify release tag
+        id: release
         if: github.event_name == 'release'
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
-          version="$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "slimframework") | .version')"
-          test "$RELEASE_TAG" = "slimframework-v$version"
+          case "$RELEASE_TAG" in
+            slimframework-v*) package=slimframework ;;
+            slim-view-v*) package=slim-view ;;
+            slim-cli-v*) package=slim-cli ;;
+            *) echo "Unsupported release tag: $RELEASE_TAG" >&2; exit 1 ;;
+          esac
+          version="$(cargo metadata --no-deps --format-version 1 | jq -r --arg package "$package" '.packages[] | select(.name == $package) | .version')"
+          test "$RELEASE_TAG" = "$package-v$version"
+          echo "package=$package" >> "$GITHUB_OUTPUT"
       - name: Test workspace
         run: cargo test --workspace --all-features --locked
       - name: Test without default features
@@ -45,8 +55,22 @@ jobs:
         run: scripts/spec-coverage.sh
       - name: Build handbook
         run: mdbook build docs --dest-dir "$GITHUB_WORKSPACE/target/site"
-      - name: Dry-run package publication
-        run: cargo publish --dry-run --locked -p slimframework
+      - name: Check packaged READMEs and dry-run publication
+        run: |
+          for package in slimframework slim-view slim-cli; do
+            cargo package --list --locked -p "$package" | grep -Fx README.md
+            cargo publish --dry-run --locked -p "$package"
+          done
+      - name: Test packaged project generator
+        run: |
+          core_version="$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "slimframework") | .version')"
+          cargo test --locked --doc --manifest-path "target/package/slimframework-$core_version/Cargo.toml"
+          version="$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "slim-cli") | .version')"
+          cargo run --locked --manifest-path "target/package/slim-cli-$version/Cargo.toml" -- new "$RUNNER_TEMP/slim-cli-smoke"
+          grep -Fx "slim = { package = \"slimframework\", version = \"$version\" }" "$RUNNER_TEMP/slim-cli-smoke/Cargo.toml"
+          test -f "$RUNNER_TEMP/slim-cli-smoke/.claude/skills/slim/SKILL.md"
+          test -f "$RUNNER_TEMP/slim-cli-smoke/.gitignore"
+          cargo test --manifest-path "$RUNNER_TEMP/slim-cli-smoke/Cargo.toml" --config "patch.crates-io.slimframework.path=\"$GITHUB_WORKSPACE/crates/slim\""
 
   publish:
     if: github.event_name == 'release' && github.event.action == 'published'
@@ -58,4 +82,5 @@ jobs:
       - name: Publish to crates.io
         env:
           CARGO_REGISTRY_TOKEN: ${{ secrets.CRATES_IO_TOKEN }}
-        run: cargo publish --locked -p slimframework
+          PACKAGE: ${{ needs.verify.outputs.package }}
+        run: cargo publish --locked -p "$PACKAGE"

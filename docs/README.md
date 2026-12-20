@@ -8,7 +8,7 @@ migration target for an existing PHP application.
 
 ## Start here
 
-1. [Getting started](GUIDE.md) — install the CLI from a checkout, generate an
+1. [Getting started](GUIDE.md) — install the CLI from crates.io, generate an
    app, add routes, run tests and build a binary.
 2. [Concepts and lifecycle](CONCEPTS.md) — how `App`, route registration,
    compilation, request handling and the server fit together.
@@ -58,7 +58,7 @@ checkout, including deliberately different behavior from PHP Slim, is tracked
 in [SPEC.md](SPEC.md). Some implementation details and benchmark-specific
 limitations in that specification are not general framework APIs.
 
-The snippets here are Rust examples. A dependency shown with a `path` is local
-to the checkout; see [Getting started](GUIDE.md#1-create-and-run-an-application)
-and [Compatibility](COMPATIBILITY.md#distribution-and-project-setup) before
-moving an application to another machine.
+The snippets here are Rust examples. The getting-started guide uses published
+crates.io packages. A dependency shown with a `path` refers to local source; see
+[Compatibility](COMPATIBILITY.md#distribution-and-project-setup) before
+moving an application using local paths to another machine.

@@ -66,9 +66,8 @@ application.
 
 The CLI embeds the skeleton. When built from a source checkout, generated
 projects use that checkout's core crate; a published CLI uses the matching
-`slimframework` registry version. The CLI still needs its embedded skeleton
-files packaged before it can be published. Registry-generated projects require
-the core version to be published first. See
+`slimframework` registry version. Registry-generated projects require the core
+version to be published first. See
 [Compatibility — distribution](COMPATIBILITY.md#distribution-and-project-setup).
 
 Deploy the compiled application binary together with any runtime assets it

@@ -5,7 +5,7 @@ use std::process::ExitCode;
 
 macro_rules! skeleton {
     ($($path:literal),* $(,)?) => {
-        &[$(($path, include_str!(concat!("../../../skeleton/", $path)))),*]
+        &[$(($path, include_str!(concat!("../skeleton/", $path)))),*]
     };
 }
 
@@ -13,7 +13,7 @@ const FILES: &[(&str, &str)] = skeleton![
     ".claude/skills/slim/SKILL.md",
     ".gitignore",
     "AGENTS.md",
-    "Cargo.toml",
+    "Cargo.toml.template",
     "src/app.rs",
     "src/app/dependencies.rs",
     "src/app/middleware.rs",
@@ -90,6 +90,7 @@ fn create(dir: &Path) -> Result<(), String> {
     for (path, content) in FILES {
         let target = dir.join(path);
         std::fs::create_dir_all(target.parent().unwrap()).map_err(|e| e.to_string())?;
+        let target = if *path == "Cargo.toml.template" { dir.join("Cargo.toml") } else { target };
         std::fs::write(&target, render(content, &package, slim_path.as_deref()))
             .map_err(|e| format!("{}: {e}", target.display()))?;
     }
@@ -127,7 +128,7 @@ mod tests {
         // SPEC: SK-3
         assert_eq!(package_name(Path::new("/tmp/My App")).as_deref(), Some("my-app"));
         assert_eq!(package_name(Path::new("1bad")), None);
-        let cargo = FILES.iter().find(|(p, _)| *p == "Cargo.toml").unwrap().1;
+        let cargo = FILES.iter().find(|(p, _)| *p == "Cargo.toml.template").unwrap().1;
         let out = render(cargo, "my-app", None);
         assert!(
             out.contains(r#"name = "my-app""#)
@@ -152,6 +153,9 @@ mod tests {
         // SPEC: SK-4
         assert!(FILES.iter().any(|(p, _)| *p == "AGENTS.md") && FILES.iter().any(|(p, _)| p.ends_with("skills/slim/SKILL.md")));
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../skeleton");
+        if !root.is_dir() {
+            return;
+        }
         let mut on_disk = Vec::new();
         let mut stack = vec![root.clone()];
         while let Some(dir) = stack.pop() {
@@ -168,7 +172,13 @@ mod tests {
             }
         }
         on_disk.sort();
-        let embedded: Vec<_> = FILES.iter().map(|(p, _)| p.to_string()).collect();
+        let embedded: Vec<_> = FILES.iter().map(|(p, _)| {
+            if *p == "Cargo.toml.template" { "Cargo.toml".to_string() } else { p.to_string() }
+        }).collect();
         assert_eq!(on_disk, embedded, "skeleton files and slim-cli's FILES list differ");
+        for (path, content) in FILES {
+            let source = if *path == "Cargo.toml.template" { "Cargo.toml" } else { path };
+            assert_eq!(std::fs::read_to_string(root.join(source)).unwrap(), *content, "{source} differs");
+        }
     }
 }

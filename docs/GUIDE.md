@@ -1,6 +1,6 @@
 # Getting started with slim-rust
 
-This guide takes you from a checkout to a working Rust application. For the
+This guide takes you from crates.io packages to a working Rust application. For the
 complete user manual, see the [slim-rust documentation index](README.md). It does not
 require PHP, Composer, or knowledge of PHP Slim. The framework follows Slim 4
 concepts, but it does not execute PHP code or load PHP packages. An existing PHP
@@ -12,13 +12,12 @@ behavior differs, [SPEC.md](SPEC.md#deviations-from-php-slim) is authoritative.
 
 ## 1. Create and run an application
 
-Install a Rust toolchain supporting edition 2024, including `cargo`. Clone this
-repository and run the following from its root:
+Install a Rust toolchain supporting edition 2024, including `cargo`, then run:
 
 ```bash
-cargo install --path crates/slim-cli
-slim new ../my-app
-cd ../my-app
+cargo install slim-cli --version 0.1.1
+slim new my-app
+cd my-app
 cargo run
 ```
 
@@ -32,12 +31,10 @@ curl -i http://127.0.0.1:8080/users/1
 The first request returns `Hello world!`; the second returns a JSON user from
 the example repository. Stop the server with Ctrl-C.
 
-The example creates the app next to the checkout, outside its Cargo workspace.
-When the CLI is built from this checkout, the generator points the generated
-app at the local `slimframework` source. A CLI installed from crates.io uses the
-matching registry version instead, so generated apps do not depend on the
-publisher's checkout. The CLI itself still needs its embedded skeleton files
-included in its package before it can be published.
+The installed CLI generates a project depending on the matching
+`slimframework` version from crates.io. The Rust library is named `slim`.
+When the CLI is built from a source checkout, it instead uses that checkout's
+framework source when available.
 
 ## 2. Add an endpoint
 
@@ -271,11 +268,11 @@ an ordering example, not an access-control mechanism.
 ## 7. HTML templates
 
 Templates are optional. `slim-view` uses MiniJinja, whose syntax is similar to
-Twig but is not a complete Twig implementation. Add it as a path dependency
-alongside `slim` in the generated `Cargo.toml`, using the actual checkout path:
+Twig but is not a complete Twig implementation. Add it to the generated
+`Cargo.toml`:
 
 ```toml
-slim-view = { path = "/absolute/path/to/slim-rust/crates/slim-view" }
+slim-view = "0.1.1"
 ```
 
 After defining your routes, configure a view and middleware while building the
@@ -333,10 +330,11 @@ middleware, session handling, and repository bindings. For framework behavior,
 consult [SPEC.md](SPEC.md); for project implementation details, use Rustdoc:
 
 ```bash
-cargo doc --workspace --no-deps --open
+cargo doc --open
 ```
 
-Run that command from the slim-rust checkout to browse the framework API.
+Run that command from the generated application to browse its dependencies'
+API documentation, including `slimframework`.
 
 For detailed topic references, continue with [routing](ROUTING.md),
 [HTTP requests and responses](HTTP.md), [middleware](MIDDLEWARE.md),

@@ -18,7 +18,7 @@ Rust-specific differences and unsupported PHP features are documented in the
 ## Quick start
 
 ```bash
-cargo install --path crates/slim-cli
+cargo install slim-cli --version 0.1.1
 slim new my-app && cd my-app && cargo run
 curl http://127.0.0.1:8080/users/1
 ```

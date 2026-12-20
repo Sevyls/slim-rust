@@ -28,8 +28,10 @@ and their upgrade path with the repository's `// ponytail:` convention.
 | Behavioral specification | `docs/SPEC.md` |
 | Architecture and port decisions | `docs/PLAN.md` |
 
-The CLI embeds the skeleton with `include_str!`; keep its embedded file list in
-sync with `skeleton/`. A test checks that all skeleton files are included.
+The CLI embeds a packaged snapshot of `skeleton/` from
+`crates/slim-cli/skeleton/`; the snapshot's `Cargo.toml.template` corresponds
+to `skeleton/Cargo.toml`. Update both copies together. A test checks the file
+list and contents against the source skeleton.
 
 ## Validation
 
@@ -46,19 +48,22 @@ scripts/spec-coverage.sh
 Add focused tests for new or changed behavior. Keep examples compilable where
 possible, and update the documentation chapter that describes the affected API.
 
-## Publishing `slimframework`
+## Publishing crates
 
 Pull requests and pushes to `main` run the
 [crates.io workflow](../.github/workflows/publish-crate.yml), including the
-repository checks and `cargo publish --dry-run`. Publishing does not run for
+repository checks and `cargo publish --dry-run` for each crate. Publishing does not run for
 ordinary pushes or tags.
 
-To publish, create a GitHub Release for tag `slimframework-v<version>`, matching
-the version in `crates/slim/Cargo.toml`. The release triggers the same
-verification pipeline; only after it succeeds does a separate job publish
-using the repository Actions secret `CRATES_IO_TOKEN`. Give that secret only
-the `publish-new` and `publish-update` scopes. Publishing crate versions is
-generally permanent, so review the package and version before publishing.
+To publish a crate, create a GitHub Release tagged `<package>-v<version>`, for
+example `slim-view-v0.1.1`. Supported packages are `slimframework`, `slim-view`
+and `slim-cli`. The tag must match the selected package's Cargo version. The
+release triggers the same verification pipeline; only after it succeeds does a
+separate job publish that one package using the Actions secret `CRATES_IO_TOKEN`.
+Give the secret only the `publish-new` and `publish-update` scopes. Publish
+`slimframework` before versions of `slim-view` or `slim-cli` that depend on it.
+Publishing crate versions is generally permanent, so review the package and
+version before publishing.
 
 ## PHP Slim references
 

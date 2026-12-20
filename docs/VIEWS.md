@@ -12,12 +12,11 @@ MiniJinja, not PHP.
 
 ## Add the view middleware
 
-Add `slim-view` as a dependency beside `slim`. While this project is distributed
-from a checkout, use the actual checkout path:
+Add `slim-view` as a dependency beside `slimframework`:
 
 ```toml
-slim = { package = "slimframework", path = "/path/to/slim-rust/crates/slim" }
-slim-view = { path = "/path/to/slim-rust/crates/slim-view" }
+slimframework = "0.1.1"
+slim-view = "0.1.1"
 ```
 
 Create a view and register its middleware while assembling the application:
