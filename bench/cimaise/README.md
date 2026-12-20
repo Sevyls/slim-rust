@@ -1,5 +1,9 @@
 # Cimaise benchmark
 
+The Rust benchmark is derived from [Cimaise](https://github.com/fabiodalez-dev/Cimaise)
+and licensed under [GPL-3.0-only](rust/LICENSE). Keep the reference project in
+`php/` and the Rust license text when redistributing.
+
 The reference application is [Cimaise](https://github.com/fabiodalez-dev/Cimaise),
 revision `bd52e76ec3a7ecdc6b0194bceb4f4969bc07a7fd`. Its manifest and license file
 specify GPL-3.0-only. The Rust application is a separate GPL-3.0-only workspace;

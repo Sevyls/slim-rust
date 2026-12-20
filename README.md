@@ -176,4 +176,5 @@ measurements, parity checks and limitations.
 slim-rust is licensed under the [MIT License](LICENSE). The separate
 [Cimaise benchmark port](bench/cimaise/rust/) is licensed under
 [GPL-3.0-only](bench/cimaise/rust/LICENSE). Third-party reference projects
-retain their own licenses.
+retain their own licenses. See [Third-party notices](THIRD_PARTY_NOTICES.md)
+for upstream source and attribution details.
