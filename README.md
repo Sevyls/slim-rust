@@ -2,7 +2,8 @@
 
 [Slim 4](https://www.slimframework.com) concepts and core behavior ported to Rust:
 FastRoute-style patterns, groups, named routes, LIFO middleware, error middleware
-with content negotiation and body parsing, running async on Hyper and Tokio.
+with content negotiation and body parsing, running async on [Hyper](https://hyper.rs/)
+and [Tokio](https://tokio.rs/).
 Rust-specific differences and unsupported PHP features are documented in the
 [compatibility guide](docs/COMPATIBILITY.md) and [SPEC](docs/SPEC.md).
 

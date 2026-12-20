@@ -1,13 +1,14 @@
 # slimframework
 
 A Rust microframework inspired by Slim 4, with async routing, middleware,
-request extractors and error handling on Hyper and Tokio.
+request extractors and error handling on [Hyper](https://hyper.rs/) and
+[Tokio](https://tokio.rs/).
 
 ## Installation
 
 ```toml
 [dependencies]
-slimframework = "0.1.1"
+slimframework = "0.1.2"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
@@ -29,8 +30,21 @@ async fn main() -> slim::Result<()> {
 }
 ```
 
-The default feature set is empty. Optional features are `xml`, `multipart`
-and `tower`.
+## Optional features
+
+No optional Cargo features are enabled by default. Routing, middleware and
+JSON and URL-encoded form body parsing remain available. Enable extra features
+only when needed:
+
+- `xml`: parse XML request bodies.
+- `multipart`: parse multipart forms and uploaded files.
+- `tower`: integrate Tower layers and services.
+
+For example:
+
+```toml
+slimframework = { version = "0.1.2", features = ["multipart", "tower"] }
+```
 
 See the [user guide](https://auss.dev/slim-rust/),
 [API reference](https://docs.rs/slimframework) and
